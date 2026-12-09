@@ -12,14 +12,14 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { ArrowLeft, ArrowRight, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { BG, CARD_HOVER, Reveal, SectionHeader } from '@/components/pro/ui';
-import { RESULT_PHOTOS, pad2, resultsMediaUrl } from '@/lib/results/config';
+import { pad2, resultsMediaUrl, type ResultPhoto } from '@/lib/results/config';
 
 const FOCUS_RING = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sunbiotan-700';
 
-export function ResultsPhotos() {
+export function ResultsPhotos({ photos }: { photos: ResultPhoto[] }) {
   const t = useTranslations('ResultsPage');
   const [open, setOpen] = useState<number | null>(null);
-  const total = RESULT_PHOTOS.length;
+  const total = photos.length;
   if (!total) return null;
 
   return (
@@ -27,7 +27,7 @@ export function ResultsPhotos() {
       <div className="container mx-auto px-4 sm:px-6">
         <SectionHeader tone="light" eyebrow={t('photosEyebrow')} lead={t('photosLead')} accent={t('photosAccent')} />
         <ul className="columns-2 gap-4 md:columns-3 md:gap-6 max-w-6xl mx-auto">
-          {RESULT_PHOTOS.map((photo, i) => (
+          {photos.map((photo, i) => (
             <Reveal as="li" key={photo.file} delay={(i % 3) * 0.05} className="mb-4 md:mb-6 break-inside-avoid">
               <button
                 type="button"
@@ -59,6 +59,7 @@ export function ResultsPhotos() {
 
       {open !== null && (
         <PhotoViewer
+          photos={photos}
           index={open}
           onChange={(next) => setOpen(((next % total) + total) % total)}
           onClose={() => setOpen(null)}
@@ -70,12 +71,22 @@ export function ResultsPhotos() {
 
 const FOCUSABLE = 'button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])';
 
-function PhotoViewer({ index, onChange, onClose }: { index: number; onChange: (next: number) => void; onClose: () => void }) {
+function PhotoViewer({
+  photos,
+  index,
+  onChange,
+  onClose,
+}: {
+  photos: ResultPhoto[];
+  index: number;
+  onChange: (next: number) => void;
+  onClose: () => void;
+}) {
   const t = useTranslations('ResultsPage');
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
-  const total = RESULT_PHOTOS.length;
-  const photo = RESULT_PHOTOS[index];
+  const total = photos.length;
+  const photo = photos[index];
 
   // Al abrir: guarda quién tenía el foco, bloquea el scroll del body (compensando la
   // barra de scroll para que no salte el layout) y enfoca "Cerrar". Al cerrar: lo revierte

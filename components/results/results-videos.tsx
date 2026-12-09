@@ -18,13 +18,11 @@ import { useTranslations } from 'next-intl';
 import { SectionEyebrow } from '@/components/ui/section-eyebrow';
 import { SectionHeading } from '@/components/ui/section-heading';
 import { BG, CARD_HOVER, Reveal } from '@/components/pro/ui';
-import { RESULT_VIDEOS, formatDuration, pad2, resultsMediaUrl } from '@/lib/results/config';
+import { formatDuration, pad2, resultsMediaUrl, type ResultVideo } from '@/lib/results/config';
 
 type Phase = 'cover' | 'playing' | 'ended';
 
-const INITIAL_SRC = RESULT_VIDEOS.length ? resultsMediaUrl(RESULT_VIDEOS[0].file) : undefined;
-
-export function ResultsVideos() {
+export function ResultsVideos({ videos }: { videos: ResultVideo[] }) {
   const t = useTranslations('ResultsPage');
   const videoRef = useRef<HTMLVideoElement>(null);
   // Cada pedido de play tiene un número: si un play viejo falla tarde (p. ej. AbortError
@@ -32,10 +30,14 @@ export function ResultsVideos() {
   const requestRef = useRef(0);
   const [active, setActive] = useState(0);
   const [phase, setPhase] = useState<Phase>('cover');
+  // src inicial: el primer vídeo recibido, fijado en el primer render y nunca
+  // reescrito por React (ver comentario de arriba); los cambios van por play().
+  const [initialSrc] = useState(() => (videos.length ? resultsMediaUrl(videos[0].file) : undefined));
 
-  const total = RESULT_VIDEOS.length;
+  const total = videos.length;
   if (!total) return null;
-  const current = RESULT_VIDEOS[active];
+  // Si la lista cambiara entre renders y el índice quedara fuera, se usa el primero.
+  const current = videos[active] ?? videos[0];
   const n = active + 1;
 
   function play(index: number) {
@@ -43,7 +45,7 @@ export function ResultsVideos() {
     if (!video) return;
     if (index !== active) {
       video.pause();
-      video.src = resultsMediaUrl(RESULT_VIDEOS[index].file);
+      video.src = resultsMediaUrl(videos[index].file);
       setActive(index);
     }
     setPhase('playing');
@@ -79,7 +81,7 @@ export function ResultsVideos() {
               <div className="relative aspect-[9/16] overflow-hidden rounded-[1.5rem] bg-sunbiotan-900">
                 <video
                   ref={videoRef}
-                  src={INITIAL_SRC}
+                  src={initialSrc}
                   poster={resultsMediaUrl(current.poster)}
                   width={current.width}
                   height={current.height}
@@ -131,7 +133,7 @@ export function ResultsVideos() {
               aria-label={t('thumbsLabel')}
               className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pt-1 pb-3 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-6 lg:overflow-visible lg:px-0 lg:pb-0"
             >
-              {RESULT_VIDEOS.map((v, i) => {
+              {videos.map((v, i) => {
                 const selected = i === active;
                 return (
                   <li key={v.file} className="w-24 shrink-0 snap-start sm:w-28 lg:w-auto">

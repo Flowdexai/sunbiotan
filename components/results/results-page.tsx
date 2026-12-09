@@ -13,6 +13,7 @@ import { Link } from '@/i18n/navigation';
 import { SectionEyebrow } from '@/components/ui/section-eyebrow';
 import { BG, CARD_HOVER, EASE, PRIMARY_BUTTON, PhoneLink, Reveal, SectionHeader } from '@/components/pro/ui';
 import { CONTACT_PHONE, whatsappHref } from '@/lib/contact';
+import type { ResultPhoto, ResultVideo } from '@/lib/results/config';
 import { ResultsHeroLines } from './results-hero-lines';
 import { ResultsVideos } from './results-videos';
 import { ResultsPhotos } from './results-photos';
@@ -20,7 +21,7 @@ import { ResultsPhotos } from './results-photos';
 // Íconos ya usados en el proyecto, en el orden de las claves de messages (ResultsPage.keys).
 const KEY_ICONS = [Sun, Sparkles, Clock] as const;
 
-export function ResultsPage() {
+export function ResultsPage({ videos, photos }: { videos: ResultVideo[]; photos: ResultPhoto[] }) {
   const t = useTranslations('ResultsPage');
   const keys = t.raw('keys') as string[];
 
@@ -51,7 +52,7 @@ export function ResultsPage() {
       </section>
 
       {/* 2. Vídeos — crema */}
-      <ResultsVideos />
+      <ResultsVideos videos={videos} />
 
       {/* 3. Banda de claves — oscura y compacta */}
       <section className={`py-10 md:py-14 ${BG.darkGradient}`}>
@@ -74,7 +75,7 @@ export function ResultsPage() {
       </section>
 
       {/* 4. Fotos — arena */}
-      <ResultsPhotos />
+      <ResultsPhotos photos={photos} />
 
       {/* 5. Cierre — oscuro */}
       <section className={`py-16 md:py-24 ${BG.dark}`}>

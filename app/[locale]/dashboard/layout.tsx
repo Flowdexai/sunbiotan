@@ -17,6 +17,7 @@ import {
   Menu,
   ChevronRight,
   Contact,
+  Images,
 } from 'lucide-react';
 
 export default function DashboardLayout({
@@ -38,6 +39,7 @@ export default function DashboardLayout({
     { label: t('orders'), href: '/dashboard/encomendas', icon: ShoppingBag },
     { label: t('products'), href: '/dashboard/produtos', icon: Package },
     { label: t('resources'), href: '/dashboard/recursos', icon: FolderOpen },
+    { label: t('results'), href: '/dashboard/resultados', icon: Images },
   ];
 
   const supabase = useMemo(

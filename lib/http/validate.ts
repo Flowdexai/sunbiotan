@@ -60,3 +60,28 @@ export function readElapsedMs(body: Record<string, unknown>, key = 'elapsed_ms')
 }
 
 export const PHONE_RE = /^[0-9+()\-.\s/]{6,40}$/;
+
+interface IntOpts {
+  required?: boolean;
+  min: number;
+  max: number;
+}
+
+/** Entero dentro de [min, max]. Ausente/null en opcional → null. Decimales u otro tipo → 400. */
+export function readInt(body: Record<string, unknown>, key: string, opts: IntOpts): number | null {
+  const raw = body[key];
+  if (raw === undefined || raw === null) {
+    if (opts.required) throw new ValidationError(key, 'required');
+    return null;
+  }
+  if (typeof raw !== 'number' || !Number.isInteger(raw)) throw new ValidationError(key, 'type');
+  if (raw < opts.min || raw > opts.max) throw new ValidationError(key, 'range');
+  return raw;
+}
+
+/** Booleano estricto (true/false); cualquier otra cosa → 400. */
+export function readBoolean(body: Record<string, unknown>, key: string): boolean {
+  const raw = body[key];
+  if (typeof raw !== 'boolean') throw new ValidationError(key, raw === undefined || raw === null ? 'required' : 'type');
+  return raw;
+}
