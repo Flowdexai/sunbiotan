@@ -879,8 +879,8 @@
         "text": "Si apre subito: trattamento, sistema completo e redditività."
       },
       {
-        "title": "Riceva la proposta su WhatsApp",
-        "text": "Le inviamo la proposta completa, adattata al Suo centro."
+        "title": "Riceva l’offerta commerciale su WhatsApp",
+        "text": "Le inviamo l’offerta commerciale completa, adattata al Suo centro."
       },
       {
         "title": "Formazione nel Suo centro",
@@ -947,31 +947,39 @@
     "navComparison": "Confronto",
     "navSystem": "Sistema",
     "navProfit": "Redditività",
-    "navFaq": "FAQ",
-    "navCta": "Ricevere la proposta",
+    "navCta": "Ricevi l’offerta commerciale",
+    "navCtaShort": "Offerta commerciale",
     "navMenu": "Menù",
-    "heroEyebrow": "Presentazione riservata",
+    "heroEyebrow": "Accesso riservato · B2B",
     "heroGreeting": "Buongiorno, {name}.",
-    "heroLead": "Abbronzatura naturale senza raggi UV,",
-    "heroAccent": "pronta per il Suo centro",
-    "heroText": "Abbiamo preparato questa presentazione per farLe conoscere il trattamento, il sistema completo e la redditività. Resta disponibile per {minutes} minuti.",
+    "heroKicker": "Prodotto in Portogallo da oltre 10 anni",
+    "heroLead": "Abbronzatura dall’aspetto naturale senza raggi UV,",
+    "heroAccent": "pronta a generare fatturato nel tuo centro",
+    "heroText": "Sedute rapide, margine elevato fin dalla prima seduta e un sistema completo pronto a lavorare nel tuo centro.",
     "heroKeys": [
-      "Senza raggi UV",
-      "Sistema completo pronto all’uso",
-      "Formazione in presenza nel centro"
+      "Conformità europea · Notifica CPNP",
+      "Sistema completo con formazione in presenza"
+    ],
+    "heroSecondaryCta": "Cosa comprende diventare Centro Autorizzato",
+    "qualityEyebrow": "Qualità e conformità",
+    "qualityLead": "Produzione in Portogallo",
+    "qualityAccent": "e conformità europea",
+    "qualityParagraphs": [
+      "Da oltre 10 anni Sun BioTan® sviluppa e produce in Portogallo soluzioni professionali, con controllo diretto su formulazione, qualità e tracciabilità.",
+      "I nostri prodotti rispettano il regolamento (CE) n. 1223/2009 sui prodotti cosmetici, sono notificati al Portale di notifica dei prodotti cosmetici (CPNP) e sono soggetti alla vigilanza delle autorità competenti, tra cui INFARMED in Portogallo."
     ],
     "treatmentEyebrow": "Il trattamento",
-    "treatmentLead": "Sette motivi",
-    "treatmentAccent": "per i Suoi clienti",
-    "showMore": "Mostra di più",
+    "treatmentLead": "Sei ragioni",
+    "treatmentAccent": "per i tuoi clienti",
+    "showMore": "Scopri di più",
     "showLess": "Mostra meno",
     "comparisonEyebrow": "Confronto",
     "comparisonLead": "Tre modi di abbronzarsi.",
     "comparisonAccent": "Una differenza chiara.",
-    "comparisonRowsLabel": "Criterio",
     "systemEyebrow": "Sistema completo",
-    "systemLead": "Tutto ciò che serve",
-    "systemAccent": "per iniziare",
+    "systemLead": "Diventa",
+    "systemAccent": "Centro Autorizzato Sun BioTan®",
+    "systemIntro": "Prepara il tuo team a lanciare il servizio e dai visibilità al tuo centro sulla mappa ufficiale della rete Sun BioTan®.",
     "videoEyebrow": "In azione",
     "videoLead": "Guardi",
     "videoAccent": "l’applicazione",
@@ -980,114 +988,111 @@
     "videoUnmute": "Attiva audio",
     "videoFull": "Guardare il video completo",
     "profitEyebrow": "Redditività",
-    "profitLead": "Un servizio rapido,",
-    "profitAccent": "con margine elevato",
-    "profitIntro": "Un servizio rapido, apprezzato e molto richiesto.",
-    "profitExampleTitle": "Esempio illustrativo",
-    "faqEyebrow": "Domande frequenti",
-    "faqLead": "Prima di",
-    "faqAccent": "procedere",
+    "profitLead": "Un servizio rapido",
+    "profitAccent": "con un margine elevato",
+    "profitWhyTitle": "Perché i centri scelgono Sun BioTan®",
+    "profitNumbersTitle": "Il servizio in cifre",
+    "roiTitle": "Quanto può rendere una ricarica da un litro",
+    "roiLabel": "ROI stimato",
+    "roiValue": "+530%",
+    "roiFormula": "[(1.050 € − 166,67 €) ÷ 166,67 €] × 100",
+    "roiNote": "Simulazione indicativa per 30 applicazioni a un prezzo di riferimento di 35 € per applicazione. Il calcolo considera solo il costo della ricarica.",
+    "hourValue": "140 €",
+    "hourLabel": "di fatturato in un’ora",
+    "hourText": "Esempio con 4 sedute complete da 15 minuti a 35 € ciascuna, in un’ora con tutti gli appuntamenti prenotati.",
     "closingEyebrow": "Prossimo passo",
-    "closingLead": "Riceva la proposta",
+    "closingLead": "Ricevi l’offerta commerciale",
     "closingAccent": "completa",
-    "closingText": "Le inviamo su WhatsApp la proposta completa, adattata al Suo centro.",
-    "closingCta": "Desidero ricevere la proposta completa",
+    "closingText": "Ti inviamo via WhatsApp l’offerta commerciale completa, adattata al tuo centro.",
+    "closingCta": "Voglio ricevere l’offerta commerciale completa",
     "closingPhone": "Oppure ci chiami",
-    "whatsappMessage": "Buongiorno! Sono {name}, del centro {business}. Ho visto la presentazione e vorrei ricevere la proposta completa.",
+    "whatsappMessage": "Buongiorno! Sono {name}, del centro {business}. Ho visto la presentazione e vorrei ricevere l’offerta commerciale completa.",
     "claims": {
       "benefits": [
         {
-          "title": "Ingredienti associati all’abbronzatura della pelle",
-          "text": "Formula con ingredienti di origine naturale associati all’abbronzatura, per un risultato naturale, uniforme e progressivo."
+          "title": "Risultato visibile dalla prima applicazione",
+          "text": "L’effetto immediato è visibile dalla prima applicazione. Nelle ore successive il colore acquista intensità e profondità, per un risultato naturale e uniforme. L’asciugatura rapida facilita il lavoro in cabina, rende il trattamento più confortevole e non macchia i vestiti."
+        },
+        {
+          "title": "Senza esposizione ai raggi UV",
+          "text": "Ottieni un colorito abbronzato naturale senza ricorrere al solarium né esporti al sole. Una soluzione per prenderti cura della pelle e goderti l’abbronzatura in ogni stagione."
+        },
+        {
+          "title": "Durata media da 7 a 9 giorni",
+          "text": "Il colore si attenua gradualmente con il rinnovamento della pelle, come accade con l’abbronzatura solare. Preparare bene la pelle e seguire semplici accorgimenti dopo l’applicazione aiuta a mantenere un tono uniforme e naturale."
+        },
+        {
+          "title": "Un effetto glow in una sola seduta",
+          "text": "Per un matrimonio, una festa, un evento o per sentirti bene ogni giorno, basta una seduta rapida per ottenere un’abbronzatura luminosa e uniforme. Puoi prenotare per l’occasione che desideri, senza programmare più sedute né attendere giorni per vedere il risultato."
         },
         {
           "title": "Idratazione profonda e cura della pelle",
-          "text": "Aiuta a idratare, ammorbidire e illuminare la pelle, per un aspetto più sano, confortevole e rivitalizzato."
+          "text": "La formula con estratto d’avena (Avena sativa) e attivi umettanti aiuta a mantenere l’idratazione e il comfort della pelle. La lascia più morbida e aiuta a ridurre la sensazione di secchezza e di pelle che tira."
         },
         {
-          "title": "Formula sicura e certificata",
-          "text": "Senza alcol, parabeni o ingredienti di origine animale. Ipoallergenica e adatta anche alle pelli sensibili."
-        },
-        {
-          "title": "Risultato visibile dalla prima applicazione",
-          "text": "Effetto immediato e tono più intenso il giorno dopo."
-        },
-        {
-          "title": "Senza macchie né residui",
-          "text": "Si asciuga rapidamente e non lascia segni sui vestiti né sulla pelle."
-        },
-        {
-          "title": "Durata ideale",
-          "text": "Dura da 7 a 9 giorni e svanisce gradualmente con il rinnovamento cellulare."
-        },
-        {
-          "title": "Soluzione sostenibile",
-          "text": "Ingredienti di origine vegetale provenienti da agricoltura responsabile."
+          "title": "Ingredienti di origine naturale",
+          "text": "La formula combina ingredienti di origine naturale associati al processo di abbronzatura della pelle. Nelle ore successive all’applicazione il colore si intensifica gradualmente, secondo le caratteristiche della pelle.",
+          "extra": "Senza profumo · Senza alcol · Senza derivati animali · Senza OGM"
         }
       ],
       "comparison": {
-        "rows": [
-          "Base dell’abbronzatura",
-          "Cura della pelle",
-          "Risultato e accorgimenti"
-        ],
         "columns": [
           {
             "name": "Sun BioTan®",
             "cells": [
-              "Ingredienti associati all’abbronzatura della pelle, per un’abbronzatura naturale, uniforme e progressiva.",
-              "Idratazione profonda, morbidezza e luminosità. Formula leggera, naturale e sicura per tutti i tipi di pelle.",
-              "Risultato uniforme e progressivo, che svanisce in modo naturale."
+              "Abbronzatura professionale senza esposizione ai raggi UV.",
+              "Visibile dalla prima applicazione, con sviluppo graduale.",
+              "Colore uniforme, con attenzione all’idratazione e al comfort della pelle."
             ]
           },
           {
             "name": "Solarium",
             "cells": [
-              "Radiazione UV artificiale.",
-              "Può accelerare l’invecchiamento della pelle e aumenta il rischio di macchie, disidratazione e problemi più gravi, come il cancro della pelle.",
-              "Richiede esposizioni ripetute e una protezione solare più attenta."
+              "Abbronzatura ottenuta con radiazioni UV artificiali.",
+              "Progressiva nel corso delle sedute.",
+              "Il colore varia in base al numero di sedute e alla risposta della pelle."
             ]
           },
           {
             "name": "Jet Bronze",
             "cells": [
-              "Pigmenti artificiali che colorano solo la superficie.",
-              "Formule chimiche più aggressive, che possono causare irritazioni.",
-              "Può sbiadire in modo irregolare e lasciare macchie; risultato non sempre compatibile con il tono naturale della pelle."
+              "Soluzioni con coloranti che possono contenere alcol o profumo.",
+              "Effetto superficiale. Lo sviluppo del colore dipende dalla formula e dai coloranti utilizzati.",
+              "Può assumere un tono aranciato o attenuarsi in modo irregolare, secondo la formula e l’applicazione."
             ]
           }
         ]
       },
       "business": [
-        "Prodotto esclusivo, senza concorrenza diretta, con formula innovativa ad alta efficacia",
-        "Senza raggi UV né pigmenti artificiali, sicuro per la pelle",
-        "Elevato tasso di soddisfazione e fidelizzazione",
-        "Investimento iniziale accessibile, ritorno rapido e margine elevato per applicazione"
+        "Margine elevato",
+        "Sedute rapide",
+        "Fidelizzazione dei clienti",
+        "Visibilità nella tua zona"
       ],
       "system": [
         {
-          "title": "Apparecchiatura",
-          "text": "Apparecchio professionale Sun BioTan® pronto all’uso, con aerografi a micronebulizzazione ad alta precisione."
+          "title": "Attrezzatura",
+          "text": "Attrezzatura professionale pronta a funzionare nel tuo centro, senza lavori. Include aerografi di microdiffusione ad alta precisione."
         },
         {
           "title": "Prodotto",
-          "text": "1 litro incluso, circa 20–25 trattamenti corpo intero."
+          "text": "Prodotto professionale Sun BioTan® incluso nel sistema."
         },
         {
           "title": "Formazione",
-          "text": "In presenza nel centro, alla consegna, con dimostrazione pratica e istruzioni d’uso."
+          "text": "Formazione pratica in presenza nel tuo centro, con dimostrazione della tecnica e istruzioni per l’uso dell’attrezzatura. Il tuo team riceve un manuale da consultare e un attestato al termine della formazione."
         },
         {
-          "title": "Manutenzione",
-          "text": "Kit completo per la pulizia."
+          "title": "Assistenza tecnica",
+          "text": "Assistenza tecnica continua online e, quando necessario, in presenza."
         },
         {
           "title": "Promozione",
-          "text": "Locandina, volantini, pagine ufficiali (Facebook e Instagram) e inserimento del centro nella mappa ufficiale online."
+          "text": "Materiali ufficiali per promuovere il servizio e presenza sulla mappa dei Centri Autorizzati Sun BioTan®."
         },
         {
-          "title": "Assistenza",
-          "text": "Supporto tecnico e commerciale continuo."
+          "title": "Supporto commerciale",
+          "text": "Supporto commerciale per promuovere e sviluppare il servizio nel tuo centro."
         }
       ],
       "systemBar": [
@@ -1097,36 +1102,30 @@
       ],
       "profit": [
         {
-          "value": "~€6,70 – ~€8,30",
-          "label": "Costo per trattamento"
+          "value": "15 min",
+          "label": "Durata media della seduta"
         },
         {
-          "value": "20 – 25",
-          "label": "Trattamenti corpo intero per litro, in media"
+          "value": "25–30",
+          "label": "Applicazioni per litro, in media"
         },
         {
-          "value": "fino a ~€1.000",
-          "label": "Fatturato per litro, con €30–€40 per applicazione"
+          "value": "30–40 €",
+          "label": "Prezzo medio per applicazione"
         },
         {
-          "value": "~€120 – ~€210",
-          "label": "Per ora di lavoro effettivo (10–15 min per applicazione)"
+          "value": "7–9 giorni",
+          "label": "Durata media del risultato"
         }
       ],
-      "profitExample": "Ogni litro rende in media 20–25 trattamenti corpo intero. Con €30–€40 per applicazione, il fatturato può arrivare a ~€1.000 per litro. Poiché ogni applicazione dura 10–15 minuti, ogni ora di lavoro effettivo corrisponde a ~€120–~€210.",
-      "profitNote": "Valori indicativi. Variano in base alla regione, al posizionamento del centro e all’esperienza dell’operatore.",
-      "faq": [
+      "roiRows": [
         {
-          "q": "Come funzionano la formazione e l’avvio?",
-          "a": "La formazione in presenza si svolge nel centro, al momento della consegna, con dimostrazione pratica, uso dell’apparecchiatura, preparazione della pelle e cure successive. In seguito, il team continua a offrire supporto tecnico e commerciale."
+          "label": "Ricarica da un litro",
+          "value": "166,67 €"
         },
         {
-          "q": "Posso acquistare solo il prodotto per un’altra macchina?",
-          "a": "L’avvio di nuovi centri avviene con il sistema completo Sun BioTan®: apparecchiatura, prodotto, protocollo e formazione. Le ricariche sono destinate ai centri che lavorano con il nostro sistema."
-        },
-        {
-          "q": "Quali accorgimenti e condizioni dello spazio sono necessari?",
-          "a": "La preparazione dello spazio, la ventilazione e la pulizia vengono valutate insieme a Lei prima dell’avvio. Il protocollo comprende le indicazioni da dare al cliente, come evitare doccia e sudorazione per circa 5–6 ore dopo l’applicazione."
+          "label": "30 applicazioni × 35 €",
+          "value": "1.050 €"
         }
       ]
     }

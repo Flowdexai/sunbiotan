@@ -2,7 +2,7 @@
 
 // Navbar de la presentación profesional: logo, anclas a las secciones,
 // selector de idioma (la cookie pro_access tiene Path=/, así que se mantiene)
-// y CTA "Receber a proposta" rastreado. Sin Login ni "Área Profissional".
+// y CTA "Receber a oferta comercial" rastreado (entre lg y xl, texto corto). Sin Login ni "Área Profissional".
 
 import { useState } from 'react';
 import Image from 'next/image';
@@ -14,13 +14,12 @@ import { useTranslations } from 'next-intl';
 import { LocaleSwitcher } from '@/components/LocaleSwitcher';
 import { trackWhatsappInterest } from './track';
 
-export const PRO_SECTIONS = ['tratamento', 'comparativo', 'sistema', 'rentabilidade', 'faq'] as const;
+export const PRO_SECTIONS = ['tratamento', 'comparativo', 'sistema', 'rentabilidade'] as const;
 const LABEL_KEYS = {
   tratamento: 'navTreatment',
   comparativo: 'navComparison',
   sistema: 'navSystem',
   rentabilidade: 'navProfit',
-  faq: 'navFaq',
 } as const;
 
 /** `tracked` = hay lead: el clic del CTA se registra. Sin lead (prueba abierta) no se llama a la API. */
@@ -28,7 +27,8 @@ export function ProNavbar({ whatsappUrl, tracked = true }: { whatsappUrl: string
   const t = useTranslations('ProPresentation');
   const [open, setOpen] = useState(false);
 
-  const cta = (className: string) => (
+  // compact: desktop. Entre lg y xl el texto corto (navCtaShort) para que la barra no se desborde; desde xl, el completo.
+  const cta = (className: string, compact = false) => (
     <a
       href={whatsappUrl}
       target="_blank"
@@ -37,7 +37,14 @@ export function ProNavbar({ whatsappUrl, tracked = true }: { whatsappUrl: string
       className={`cursor-pointer ${className}`}
     >
       <FontAwesomeIcon icon={faWhatsapp} style={{ width: '15px', height: '15px' }} aria-hidden="true" />
-      {t('navCta')}
+      {compact ? (
+        <>
+          <span className="xl:hidden">{t('navCtaShort')}</span>
+          <span className="hidden xl:inline">{t('navCta')}</span>
+        </>
+      ) : (
+        t('navCta')
+      )}
     </a>
   );
 
@@ -64,7 +71,7 @@ export function ProNavbar({ whatsappUrl, tracked = true }: { whatsappUrl: string
 
             <div className="hidden lg:flex items-center gap-3">
               <div className="flex [&_button]:cursor-pointer"><LocaleSwitcher /></div>
-              {cta('inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-[#e8cf9c] to-sunbiotan-400 hover:from-[#f0dcae] hover:to-[#dcc395] text-sunbiotan-950 text-[11px] tracking-[0.16em] uppercase font-bold rounded-full transition-all duration-300 hover:scale-105')}
+              {cta('inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-[#e8cf9c] to-sunbiotan-400 hover:from-[#f0dcae] hover:to-[#dcc395] text-sunbiotan-950 text-[11px] tracking-[0.16em] uppercase font-bold rounded-full whitespace-nowrap transition-all duration-300 hover:scale-105', true)}
             </div>
 
             <div className="lg:hidden flex items-center gap-3">

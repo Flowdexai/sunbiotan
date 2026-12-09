@@ -1,7 +1,7 @@
 'use client';
 
 // Presentación reservada. Fondos: oscuro (hero, comparativo, vídeo, cierre) y
-// claro (tratamento, sistema, rentabilidade, FAQ), nunca dos contiguos iguales.
+// claro (conformidade, tratamento, sistema, rentabilidade), nunca dos contiguos iguales.
 // Los claims viven en messages → ProPresentation.claims (fuera de la estructura).
 
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
@@ -16,15 +16,15 @@ import { AutoplayVideo } from '@/components/ui/autoplay-video';
 import { SectionEyebrow } from '@/components/ui/section-eyebrow';
 import { SHORT_VIDEO_SRC } from '@/components/sections/scroll-video';
 import { CONTACT_PHONE } from '@/lib/contact';
-import { PRO_SESSION_MINUTES } from '@/lib/pro/config';
 import { ProNavbar } from './pro-navbar';
 import { PRO_VISIT_URL, trackWhatsappInterest } from './track';
 import { BG, CARD_HOVER, EASE, PRIMARY_BUTTON, PhoneLink, Reveal, SectionHeader } from './ui';
 
 interface Item { title: string; text: string }
+/** Beneficio del tratamiento; `extra` = línea aparte tipo etiqueta (p. ej. "Sem perfume · …"). */
+interface Benefit extends Item { extra?: string }
 interface Column { name: string; cells: string[] }
 interface Figure { value: string; label: string }
-interface Faq { q: string; a: string }
 
 export interface ProPresentationProps {
   /**
@@ -137,7 +137,7 @@ function Collapsible({ id, open, children }: { id: string; open: boolean; childr
  * por estructura y va empujado al fondo (mt-auto), así los "Ver mais" de una misma
  * fila quedan a la misma altura también cuando una se despliega y la fila crece.
  */
-function BenefitCard({ item, index, centered }: { item: Item; index: number; centered: boolean }) {
+function BenefitCard({ item, index, centered }: { item: Benefit; index: number; centered: boolean }) {
   const t = useTranslations('ProPresentation');
   const [open, setOpen] = useState(false);
   const panelId = useId();
@@ -159,6 +159,9 @@ function BenefitCard({ item, index, centered }: { item: Item; index: number; cen
         <h3 className="font-display text-xl md:text-2xl leading-snug text-sunbiotan-900">{item.title}</h3>
         <Collapsible id={panelId} open={open}>
           <p className="pt-3 text-sm leading-relaxed text-sunbiotan-800">{item.text}</p>
+          {item.extra && (
+            <p className="pt-3 text-[11px] leading-relaxed tracking-[0.12em] uppercase font-semibold text-sunbiotan-700">{item.extra}</p>
+          )}
         </Collapsible>
         <div className="mt-auto pt-3 flex">
           {/* Área táctil de 44 px (py-3.5 + línea de 16 px) compensada con -my-3.5: no mueve el layout. */}
@@ -179,9 +182,12 @@ function BenefitCard({ item, index, centered }: { item: Item; index: number; cen
   );
 }
 
-function Comparison({ rows, columns, rowsLabel }: { rows: string[]; columns: Column[]; rowsLabel: string }) {
+/** Comparativo sin etiquetas de fila: cada columna trae sus celdas en el mismo orden. */
+function Comparison({ columns }: { columns: Column[] }) {
   const [tab, setTab] = useState(0);
   const tabsId = useId();
+  const rowCount = Math.max(0, ...columns.map((c) => c.cells.length));
+  const rowIndexes = Array.from({ length: rowCount }, (_, r) => r);
   return (
     <>
       {/* Móvil: tarjetas con pestañas */}
@@ -210,12 +216,11 @@ function Comparison({ rows, columns, rowsLabel }: { rows: string[]; columns: Col
           aria-labelledby={`${tabsId}-tab-${tab}`}
           className={`rounded-2xl border p-5 space-y-4 ${tab === 0 ? 'border-sunbiotan-400 bg-sunbiotan-900' : 'border-sunbiotan-700'}`}
         >
-          {rows.map((row, r) => (
-            <div key={row}>
-              <p className="text-[11px] tracking-[0.18em] uppercase font-medium text-sunbiotan-300 mb-1">{row}</p>
-              <p className="text-sm leading-relaxed text-sunbiotan-100">{columns[tab]?.cells[r]}</p>
-            </div>
-          ))}
+          <ul className="space-y-4">
+            {columns[tab]?.cells.map((cell) => (
+              <li key={cell} className="text-sm leading-relaxed text-sunbiotan-100">{cell}</li>
+            ))}
+          </ul>
         </div>
       </div>
 
@@ -225,9 +230,6 @@ function Comparison({ rows, columns, rowsLabel }: { rows: string[]; columns: Col
           <caption className="sr-only">{columns.map((c) => c.name).join(' · ')}</caption>
           <thead>
             <tr>
-              <th scope="col" className="w-[18%] text-left align-bottom pb-4 text-[11px] tracking-[0.18em] uppercase font-medium text-sunbiotan-300">
-                {rowsLabel}
-              </th>
               {columns.map((col, i) => (
                 <th
                   key={col.name}
@@ -242,17 +244,14 @@ function Comparison({ rows, columns, rowsLabel }: { rows: string[]; columns: Col
             </tr>
           </thead>
           <tbody>
-            {rows.map((row, r) => (
-              <tr key={row}>
-                <th scope="row" className="text-left align-top py-4 pr-2 text-[11px] tracking-[0.18em] uppercase font-medium text-sunbiotan-300 border-t border-sunbiotan-800">
-                  {row}
-                </th>
+            {rowIndexes.map((r) => (
+              <tr key={r}>
                 {columns.map((col, i) => (
                   <td
                     key={col.name}
                     className={`align-top px-5 py-4 text-sm leading-relaxed border-t ${
                       i === 0
-                        ? `bg-sunbiotan-900 text-sunbiotan-50 border-x border-sunbiotan-400 ${r === rows.length - 1 ? 'border-b rounded-b-2xl' : ''}`
+                        ? `bg-sunbiotan-900 text-sunbiotan-50 border-x border-sunbiotan-400 ${r === rowCount - 1 ? 'border-b rounded-b-2xl' : ''}`
                         : 'text-sunbiotan-200 border-sunbiotan-800'
                     }`}
                   >
@@ -268,40 +267,17 @@ function Comparison({ rows, columns, rowsLabel }: { rows: string[]; columns: Col
   );
 }
 
-function FaqItem({ item }: { item: Faq }) {
-  const [open, setOpen] = useState(false);
-  const panelId = useId();
-  return (
-    <li className="border-b border-sunbiotan-400 last:border-b-0">
-      <h3>
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          aria-expanded={open}
-          aria-controls={panelId}
-          className="w-full cursor-pointer flex items-center justify-between gap-4 py-5 text-left font-display text-xl md:text-2xl text-sunbiotan-900"
-        >
-          {item.q}
-          <ChevronDown className={`h-5 w-5 shrink-0 text-sunbiotan-800 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
-        </button>
-      </h3>
-      <Collapsible id={panelId} open={open}>
-        <p className="pb-5 text-sm md:text-base leading-relaxed text-sunbiotan-900">{item.a}</p>
-      </Collapsible>
-    </li>
-  );
-}
-
 export function ProPresentation({ firstName, whatsappUrl }: ProPresentationProps) {
   const t = useTranslations('ProPresentation');
   const heroKeys = t.raw('heroKeys') as string[];
-  const benefits = t.raw('claims.benefits') as Item[];
-  const comparison = t.raw('claims.comparison') as { rows: string[]; columns: Column[] };
+  const qualityParagraphs = t.raw('qualityParagraphs') as string[];
+  const benefits = t.raw('claims.benefits') as Benefit[];
+  const comparison = t.raw('claims.comparison') as { columns: Column[] };
   const business = t.raw('claims.business') as string[];
   const system = t.raw('claims.system') as Item[];
   const systemBar = t.raw('claims.systemBar') as string[];
   const profit = t.raw('claims.profit') as Figure[];
-  const faq = t.raw('claims.faq') as Faq[];
+  const roiRows = t.raw('claims.roiRows') as { label: string; value: string }[];
 
   // Registro de la visita (una vez por montaje; el servidor descarta repeticiones < 5 min).
   // Sin lead (prueba abierta) no se registra nada: ni visita ni clics.
@@ -341,11 +317,12 @@ export function ProPresentation({ firstName, whatsappUrl }: ProPresentationProps
                   {t('heroGreeting', { name: firstName })}
                 </p>
               )}
+              <p className="text-sm tracking-[0.12em] uppercase font-medium text-sunbiotan-200 mb-4">{t('heroKicker')}</p>
               <h1 className="max-w-4xl font-display font-light leading-[1.08] tracking-tight text-balance text-[clamp(2rem,4.8vw,3.9rem)] text-sunbiotan-50 mb-6 md:mb-8">
                 {t('heroLead')} <em className="italic text-sunbiotan-300">{t('heroAccent')}</em>
               </h1>
               <p className="text-base md:text-lg font-medium leading-relaxed text-sunbiotan-50 max-w-2xl mb-10 md:mb-12">
-                {t('heroText', { minutes: PRO_SESSION_MINUTES })}
+                {t('heroText')}
               </p>
               <ul className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-x-8 gap-y-3 max-w-full">
                 {heroKeys.map((k) => (
@@ -355,12 +332,37 @@ export function ProPresentation({ firstName, whatsappUrl }: ProPresentationProps
                   </li>
                 ))}
               </ul>
+              {/* Secundario sin rastreo: ancla a #sistema (su scroll-mt compensa la navbar fija). */}
+              <a
+                href="#sistema"
+                className="mt-10 md:mt-12 inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 px-6 py-3 rounded-full border-[1.5px] border-sunbiotan-300 text-sunbiotan-100 text-[13px] tracking-[0.12em] uppercase font-semibold transition-colors hover:bg-sunbiotan-300 hover:text-sunbiotan-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sunbiotan-300"
+              >
+                {t('heroSecondaryCta')}
+                <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={2.25} aria-hidden="true" />
+              </a>
             </m.div>
           </div>
         </section>
 
-        {/* 2. O tratamento — crema */}
-        <section id="tratamento" className={`py-16 md:py-24 scroll-mt-16 md:scroll-mt-20 ${BG.cream}`}>
+        {/* 2. Qualidade e conformidade — crema (fuera de la navbar) */}
+        <section id="conformidade" className={`py-16 md:py-24 scroll-mt-16 md:scroll-mt-20 ${BG.cream}`}>
+          <div className="container mx-auto px-4 sm:px-6">
+            <div className="grid md:grid-cols-2 md:gap-16 items-start max-w-6xl mx-auto">
+              {/* En md+ la columna del título no necesita el margen inferior del SectionHeader. */}
+              <div className="md:*:mb-0">
+                <SectionHeader tone="light" align="start" eyebrow={t('qualityEyebrow')} lead={t('qualityLead')} accent={t('qualityAccent')} />
+              </div>
+              <Reveal className="space-y-5 md:border-l md:border-sunbiotan-400 md:pl-10">
+                {qualityParagraphs.map((p) => (
+                  <p key={p} className="text-base md:text-lg leading-relaxed text-sunbiotan-900">{p}</p>
+                ))}
+              </Reveal>
+            </div>
+          </div>
+        </section>
+
+        {/* 3. O tratamento — arena */}
+        <section id="tratamento" className={`py-16 md:py-24 scroll-mt-16 md:scroll-mt-20 ${BG.sand}`}>
           <div className="container mx-auto px-4 sm:px-6">
             <SectionHeader tone="light" eyebrow={t('treatmentEyebrow')} lead={t('treatmentLead')} accent={t('treatmentAccent')} />
             <ul className="grid md:grid-cols-2 gap-3 md:gap-4 max-w-5xl mx-auto">
@@ -376,20 +378,26 @@ export function ProPresentation({ firstName, whatsappUrl }: ProPresentationProps
           </div>
         </section>
 
-        {/* 3. Comparativo — oscuro */}
+        {/* 4. Comparativo — oscuro */}
         <section id="comparativo" className={`py-16 md:py-24 scroll-mt-16 md:scroll-mt-20 ${BG.dark}`}>
           <div className="container mx-auto px-4 sm:px-6">
             <SectionHeader tone="dark" eyebrow={t('comparisonEyebrow')} lead={t('comparisonLead')} accent={t('comparisonAccent')} />
             <Reveal>
-              <Comparison rows={comparison.rows} columns={comparison.columns} rowsLabel={t('comparisonRowsLabel')} />
+              <Comparison columns={comparison.columns} />
             </Reveal>
           </div>
         </section>
 
-        {/* 4. Sistema completo — arena */}
-        <section id="sistema" className={`py-16 md:py-24 scroll-mt-16 md:scroll-mt-20 ${BG.sand}`}>
+        {/* 5. Sistema completo — crema */}
+        <section id="sistema" className={`py-16 md:py-24 scroll-mt-16 md:scroll-mt-20 ${BG.cream}`}>
           <div className="container mx-auto px-4 sm:px-6">
-            <SectionHeader tone="light" eyebrow={t('systemEyebrow')} lead={t('systemLead')} accent={t('systemAccent')} />
+            <SectionHeader
+              tone="light"
+              eyebrow={t('systemEyebrow')}
+              lead={t('systemLead')}
+              accent={t('systemAccent')}
+              intro={t('systemIntro')}
+            />
             <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 max-w-6xl mx-auto">
               {system.map((item, i) => (
                 <Reveal as="li" key={item.title} delay={i * 0.05} className={`flex flex-col bg-white border border-sunbiotan-200 rounded-2xl p-6 ${CARD_HOVER}`}>
@@ -418,7 +426,7 @@ export function ProPresentation({ firstName, whatsappUrl }: ProPresentationProps
           </div>
         </section>
 
-        {/* 5. Vídeo — oscuro (gradiente) */}
+        {/* 6. Vídeo — oscuro (gradiente) */}
         <section id="video" className={`py-16 md:py-24 scroll-mt-16 md:scroll-mt-20 ${BG.darkGradient}`}>
           <div className="container mx-auto px-4 sm:px-6">
             <SectionHeader tone="dark" eyebrow={t('videoEyebrow')} lead={t('videoLead')} accent={t('videoAccent')} />
@@ -441,25 +449,23 @@ export function ProPresentation({ firstName, whatsappUrl }: ProPresentationProps
           </div>
         </section>
 
-        {/* 6. Rentabilidade — crema */}
-        <section id="rentabilidade" className={`py-16 md:py-24 scroll-mt-16 md:scroll-mt-20 ${BG.cream}`}>
+        {/* 7. Rentabilidade — arena */}
+        <section id="rentabilidade" className={`py-16 md:py-24 scroll-mt-16 md:scroll-mt-20 ${BG.sand}`}>
           <div className="container mx-auto px-4 sm:px-6">
-            <SectionHeader
-              tone="light"
-              eyebrow={t('profitEyebrow')}
-              lead={t('profitLead')}
-              accent={t('profitAccent')}
-              intro={t('profitIntro')}
-            />
-            <Reveal className="max-w-6xl mx-auto mb-10">
-              <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <SectionHeader tone="light" eyebrow={t('profitEyebrow')} lead={t('profitLead')} accent={t('profitAccent')} />
+            <Reveal className="max-w-6xl mx-auto mb-12 md:mb-16 text-center">
+              <h3 className="font-display text-2xl md:text-3xl text-sunbiotan-900 mb-5">{t('profitWhyTitle')}</h3>
+              <ul className="flex flex-wrap justify-center gap-x-8 gap-y-3">
                 {business.map((b) => (
-                  <li key={b} className="flex items-start gap-2.5 text-sm leading-relaxed text-sunbiotan-900">
-                    <Check className="h-4 w-4 mt-0.5 shrink-0 text-sunbiotan-700" strokeWidth={2.25} aria-hidden="true" />
+                  <li key={b} className="flex items-center gap-2 text-sm tracking-[0.08em] uppercase font-semibold text-sunbiotan-900">
+                    <Check className="h-4 w-4 shrink-0 text-sunbiotan-700" strokeWidth={2.25} aria-hidden="true" />
                     {b}
                   </li>
                 ))}
               </ul>
+            </Reveal>
+            <Reveal className="max-w-6xl mx-auto mb-5 text-center">
+              <h3 className="font-display text-2xl md:text-3xl text-sunbiotan-900">{t('profitNumbersTitle')}</h3>
             </Reveal>
             <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-6xl mx-auto">
               {profit.map((f, i) => (
@@ -470,28 +476,34 @@ export function ProPresentation({ firstName, whatsappUrl }: ProPresentationProps
                 </Reveal>
               ))}
             </ul>
-            <Reveal className="max-w-3xl mx-auto mt-8 rounded-2xl bg-sunbiotan-100 border border-sunbiotan-300 p-6">
-              <p className="text-[11px] tracking-[0.2em] uppercase font-semibold text-sunbiotan-800 mb-2">{t('profitExampleTitle')}</p>
-              <p className="text-sm md:text-base leading-relaxed text-sunbiotan-900">{t('claims.profitExample')}</p>
-              <p className="mt-3 text-xs leading-relaxed text-sunbiotan-800 italic">{t('claims.profitNote')}</p>
-            </Reveal>
-          </div>
-        </section>
-
-        {/* 7. FAQ — arena */}
-        <section id="faq" className={`py-16 md:py-24 scroll-mt-16 md:scroll-mt-20 ${BG.sandDeep}`}>
-          <div className="container mx-auto px-4 sm:px-6">
-            <SectionHeader tone="light" eyebrow={t('faqEyebrow')} lead={t('faqLead')} accent={t('faqAccent')} />
-            <Reveal className="max-w-3xl mx-auto">
-              <ul>
-                {faq.map((item) => <FaqItem key={item.q} item={item} />)}
-              </ul>
-            </Reveal>
+            {/* Simulación: ROI de una recarga (oscura) + facturación en una hora (clara). */}
+            <div className="grid lg:grid-cols-2 gap-4 md:gap-6 max-w-6xl mx-auto mt-12 md:mt-16">
+              <Reveal className="flex flex-col rounded-2xl bg-sunbiotan-950 p-6 md:p-8">
+                <h3 className="font-display text-2xl md:text-3xl leading-snug text-sunbiotan-50">{t('roiTitle')}</h3>
+                <p className="mt-6 text-xs tracking-[0.16em] uppercase font-semibold text-sunbiotan-200">{t('roiLabel')}</p>
+                <p className="font-display text-[clamp(3rem,8vw,4.5rem)] leading-none text-sunbiotan-300 mt-2">{t('roiValue')}</p>
+                <p className="mt-3 text-sm tabular-nums text-sunbiotan-200">{t('roiFormula')}</p>
+                <dl className="mt-6 border-t border-sunbiotan-800">
+                  {roiRows.map((row) => (
+                    <div key={row.label} className="flex items-baseline justify-between gap-4 py-3 border-b border-sunbiotan-800">
+                      <dt className="text-sm text-sunbiotan-200">{row.label}</dt>
+                      <dd className="text-base font-semibold tabular-nums whitespace-nowrap text-sunbiotan-50">{row.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="mt-5 text-xs leading-relaxed text-sunbiotan-200">{t('roiNote')}</p>
+              </Reveal>
+              <Reveal delay={0.05} className="flex flex-col justify-center rounded-2xl bg-white border border-sunbiotan-300 p-6 md:p-8">
+                <p className="font-display text-[clamp(3rem,8vw,4.5rem)] leading-none text-sunbiotan-900">{t('hourValue')}</p>
+                <p className="mt-3 text-sm tracking-[0.12em] uppercase font-semibold text-sunbiotan-800">{t('hourLabel')}</p>
+                <p className="mt-5 text-sm md:text-base leading-relaxed text-sunbiotan-800">{t('hourText')}</p>
+              </Reveal>
+            </div>
           </div>
         </section>
 
         {/* 8. Cierre — oscuro (gradiente) */}
-        <section id="proposta" className={`py-16 md:py-24 ${BG.darkGradient}`}>
+        <section id="oferta" className={`py-16 md:py-24 ${BG.darkGradient}`}>
           <div className="container mx-auto px-4 sm:px-6 text-center">
             <SectionHeader
               tone="dark"

@@ -879,8 +879,8 @@
         "text": "It opens straight away: treatment, complete system and profitability."
       },
       {
-        "title": "Get the proposal on WhatsApp",
-        "text": "We send you the full proposal, tailored to your centre."
+        "title": "Get the commercial offer on WhatsApp",
+        "text": "We send you the full commercial offer, tailored to your centre."
       },
       {
         "title": "Training in your centre",
@@ -947,31 +947,39 @@
     "navComparison": "Comparison",
     "navSystem": "System",
     "navProfit": "Profitability",
-    "navFaq": "FAQ",
-    "navCta": "Get the proposal",
+    "navCta": "Get the commercial offer",
+    "navCtaShort": "Commercial offer",
     "navMenu": "Menu",
-    "heroEyebrow": "Private presentation",
+    "heroEyebrow": "Reserved access · B2B",
     "heroGreeting": "Hello, {name}.",
-    "heroLead": "UV-free natural tanning,",
-    "heroAccent": "ready for your centre",
-    "heroText": "We have prepared this presentation so you can explore the treatment, the complete system and its profitability. It is available for {minutes} minutes.",
+    "heroKicker": "Made in Portugal for over 10 years",
+    "heroLead": "Natural-looking UV-free tanning,",
+    "heroAccent": "ready to generate revenue for your centre",
+    "heroText": "Quick sessions, a high margin from the first appointment and a complete system ready to use in your centre.",
     "heroKeys": [
-      "UV-free",
-      "Complete, ready-to-use system",
-      "Hands-on training in your centre"
+      "EU compliance · CPNP notification",
+      "Complete system with in-person training"
+    ],
+    "heroSecondaryCta": "What’s included when you become an Authorised Centre",
+    "qualityEyebrow": "Quality and compliance",
+    "qualityLead": "Made in Portugal",
+    "qualityAccent": "in line with EU cosmetics requirements",
+    "qualityParagraphs": [
+      "For over 10 years, Sun BioTan® has developed and manufactured professional solutions in Portugal, with direct control over formulation, quality and traceability.",
+      "Our products comply with Regulation (EC) No 1223/2009 on cosmetic products, are notified through the Cosmetic Products Notification Portal (CPNP) and are subject to oversight by the relevant authorities, including INFARMED in Portugal."
     ],
     "treatmentEyebrow": "The treatment",
-    "treatmentLead": "Seven reasons",
+    "treatmentLead": "Six reasons",
     "treatmentAccent": "for your clients",
-    "showMore": "Show more",
+    "showMore": "Read more",
     "showLess": "Show less",
     "comparisonEyebrow": "Comparison",
     "comparisonLead": "Three ways to tan.",
-    "comparisonAccent": "One clear difference.",
-    "comparisonRowsLabel": "Criterion",
+    "comparisonAccent": "A clear difference.",
     "systemEyebrow": "Complete system",
-    "systemLead": "Everything you need",
-    "systemAccent": "to get started",
+    "systemLead": "Become a",
+    "systemAccent": "Sun BioTan® Authorised Centre",
+    "systemIntro": "Get your team ready to launch the service and put your centre on the official Sun BioTan® network map.",
     "videoEyebrow": "In action",
     "videoLead": "See the",
     "videoAccent": "application",
@@ -982,151 +990,142 @@
     "profitEyebrow": "Profitability",
     "profitLead": "A quick service",
     "profitAccent": "with a high margin",
-    "profitIntro": "A quick, valued service in high demand.",
-    "profitExampleTitle": "Illustrative example",
-    "faqEyebrow": "Frequently asked questions",
-    "faqLead": "Before you",
-    "faqAccent": "go ahead",
+    "profitWhyTitle": "Why centres choose Sun BioTan®",
+    "profitNumbersTitle": "The service in numbers",
+    "roiTitle": "How much revenue can a one-litre refill generate",
+    "roiLabel": "Estimated ROI",
+    "roiValue": "+530%",
+    "roiFormula": "[(€1,050 − €166.67) ÷ €166.67] × 100",
+    "roiNote": "Illustrative example based on 30 applications at a reference price of €35 per application. The calculation includes the refill cost only.",
+    "hourValue": "€140",
+    "hourLabel": "in revenue in one hour",
+    "hourText": "Example based on four full 15-minute sessions at €35 each in a fully booked hour.",
     "closingEyebrow": "Next step",
     "closingLead": "Get the full",
-    "closingAccent": "proposal",
-    "closingText": "We will send you the full proposal on WhatsApp, tailored to your centre.",
-    "closingCta": "I want the full proposal",
+    "closingAccent": "commercial offer",
+    "closingText": "We’ll send you the full commercial offer via WhatsApp, tailored to your centre.",
+    "closingCta": "I want to receive the full commercial offer",
     "closingPhone": "Or call us",
-    "whatsappMessage": "Hello! I’m {name}, from {business}. I have seen the presentation and would like to receive the full proposal.",
+    "whatsappMessage": "Hello! I’m {name}, from {business}. I have seen the presentation and would like to receive the full commercial offer.",
     "claims": {
       "benefits": [
         {
-          "title": "Ingredients associated with skin tanning",
-          "text": "A formula with ingredients of natural origin associated with tanning, for a natural, even and gradual result."
+          "title": "Visible results from the first application",
+          "text": "The immediate effect is visible from the first application. The colour deepens over the following hours for an even, natural-looking finish. Fast drying makes the treatment easier to perform, improves client comfort and does not stain clothing."
+        },
+        {
+          "title": "No UV exposure",
+          "text": "Get a natural-looking tan without using a sunbed or exposing your skin to the sun. An option for clients who want to care for their skin and enjoy a tan at any time of year."
+        },
+        {
+          "title": "Lasts 7 to 9 days on average",
+          "text": "The tan fades gradually as the skin renews, much like a suntan. Preparing the skin and following a few simple aftercare steps helps keep the colour even and natural-looking."
+        },
+        {
+          "title": "A radiant glow in one session",
+          "text": "For a wedding, party, special event or everyday confidence, one quick session is enough for an even, radiant tan. Book for the occasion of your choice without planning multiple sessions or waiting days to see the result."
         },
         {
           "title": "Deep hydration and skin care",
-          "text": "Helps to hydrate, soften and brighten the skin, for a healthier, more comfortable and revitalised look."
+          "text": "The formula contains oat extract (Avena sativa) and humectants to help maintain skin hydration and comfort. It leaves skin softer and helps reduce the feeling of dryness and tightness."
         },
         {
-          "title": "Safe, certified formula",
-          "text": "No alcohol, parabens or animal-derived ingredients. Hypoallergenic and suitable even for sensitive skin."
-        },
-        {
-          "title": "Visible from the first application",
-          "text": "Immediate effect and a deeper tone the next day."
-        },
-        {
-          "title": "No streaks or residue",
-          "text": "Dries quickly and leaves no marks on clothes or skin."
-        },
-        {
-          "title": "Ideal duration",
-          "text": "Lasts 7 to 9 days and fades gradually as the skin renews itself."
-        },
-        {
-          "title": "Sustainable solution",
-          "text": "Plant-based ingredients from responsible agriculture."
+          "title": "Ingredients of natural origin",
+          "text": "The formula combines ingredients of natural origin associated with the skin’s tanning process. Colour gradually deepens in the hours after application, depending on individual skin characteristics.",
+          "extra": "Fragrance-free · Alcohol-free · No animal-derived ingredients · No GMOs"
         }
       ],
       "comparison": {
-        "rows": [
-          "Basis of the tan",
-          "Skin care",
-          "Result and aftercare"
-        ],
         "columns": [
           {
             "name": "Sun BioTan®",
             "cells": [
-              "Ingredients associated with skin tanning, for a natural, even and gradual tan.",
-              "Deep hydration, softness and radiance. A light, natural formula that is safe for all skin types.",
-              "Even, gradual result that fades naturally."
+              "Professional tanning without UV exposure.",
+              "Visible from the first application, with gradual colour development.",
+              "Even colour, with a focus on skin hydration and comfort."
             ]
           },
           {
             "name": "Sunbed",
             "cells": [
-              "Artificial UV radiation.",
-              "Can accelerate skin ageing and increases the risk of blemishes, dehydration and more serious problems such as skin cancer.",
-              "Requires repeated exposure and extra care with sun protection."
+              "Tanning through exposure to artificial UV radiation.",
+              "Develops progressively over a series of sessions.",
+              "Colour varies with the number of sessions and how the skin responds."
             ]
           },
           {
             "name": "Jet Bronze",
             "cells": [
-              "Artificial pigments that colour only the surface.",
-              "Harsher chemical formulas that can cause irritation.",
-              "Can fade unevenly and leave streaks; the result does not always match the skin’s natural tone."
+              "Uses colourant solutions that may contain alcohol or fragrance.",
+              "Surface effect. Colour development depends on the formula and colourants used.",
+              "Colour can look orange or fade unevenly, depending on the formula and application."
             ]
           }
         ]
       },
       "business": [
-        "Exclusive product with no direct competition and an innovative, highly effective formula",
-        "No UV rays or artificial pigments, safe for the skin",
-        "High satisfaction and client loyalty",
-        "Affordable initial investment, quick return and a high margin per application"
+        "High margin",
+        "Quick sessions",
+        "Client retention",
+        "Local visibility"
       ],
       "system": [
         {
           "title": "Equipment",
-          "text": "Ready-to-use professional Sun BioTan® device, with high-precision micro-mist airbrushes."
+          "text": "Professional equipment ready to use in your centre without building work. Includes high-precision airbrushes for fine mist application."
         },
         {
           "title": "Product",
-          "text": "1 litre included, around 20 to 25 full-body treatments."
+          "text": "Professional Sun BioTan® product included with the system."
         },
         {
           "title": "Training",
-          "text": "In person at your centre, on delivery, with a practical demonstration and instructions for use."
+          "text": "Hands-on training at your centre, including a demonstration of the technique and instructions for using the equipment. Your team receives a reference manual and a training certificate on completion."
         },
         {
-          "title": "Maintenance",
-          "text": "Complete cleaning kit."
+          "title": "Technical support",
+          "text": "Ongoing technical support online and on site when needed."
         },
         {
           "title": "Promotion",
-          "text": "Poster, leaflets, official pages (Facebook and Instagram) and your centre listed on the official online map."
+          "text": "Official materials to promote the service and a listing on the Sun BioTan® Authorised Centre map."
         },
         {
-          "title": "Support",
-          "text": "Ongoing technical and commercial support."
+          "title": "Business support",
+          "text": "Business support to promote and grow the service in your centre."
         }
       ],
       "systemBar": [
-        "Shipping included",
-        "Official 2-year warranty",
-        "Hands-on training in your centre"
+        "Delivery included",
+        "Official two-year warranty",
+        "In-person training at your centre"
       ],
       "profit": [
         {
-          "value": "~€6.70 – ~€8.30",
-          "label": "Cost per treatment"
+          "value": "15 min",
+          "label": "Average session length"
         },
         {
-          "value": "20 – 25",
-          "label": "Full-body treatments per litre, on average"
+          "value": "25–30",
+          "label": "Applications per litre on average"
         },
         {
-          "value": "up to ~€1,000",
-          "label": "Revenue per litre, at €30 to €40 per application"
+          "value": "€30–€40",
+          "label": "Average price per application"
         },
         {
-          "value": "~€120 – ~€210",
-          "label": "Per hour of actual work (10 to 15 min per application)"
+          "value": "7–9 days",
+          "label": "Average duration of the result"
         }
       ],
-      "profitExample": "Each litre yields 20 to 25 full-body treatments on average. At €30 to €40 per application, revenue can reach ~€1,000 per litre. As each application takes 10 to 15 minutes, each hour of actual work represents ~€120 to ~€210.",
-      "profitNote": "Indicative figures. They vary with the region, the centre’s positioning and the operator’s experience.",
-      "faq": [
+      "roiRows": [
         {
-          "q": "How do training and start-up work?",
-          "a": "Hands-on training takes place at your centre on delivery, with a practical demonstration, use of the equipment, skin preparation and aftercare. Afterwards, the team continues to provide technical and commercial support."
+          "label": "One-litre refill",
+          "value": "€166.67"
         },
         {
-          "q": "Can I buy just the product for another machine?",
-          "a": "New centres start with the complete Sun BioTan® system: equipment, product, protocol and training. Refills are intended for centres working with our system."
-        },
-        {
-          "q": "What care and space conditions are needed?",
-          "a": "Space preparation, ventilation and cleaning are assessed with you before you start. The protocol includes the aftercare to pass on to clients, such as avoiding showers and sweating for about 5 to 6 hours after the application."
+          "label": "30 applications × €35",
+          "value": "€1,050"
         }
       ]
     }
