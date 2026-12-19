@@ -954,6 +954,7 @@
     "heroEyebrow": "Accesso riservato · B2B",
     "heroGreeting": "Buongiorno, {name}.",
     "heroKicker": "Prodotto in Portogallo da oltre 10 anni",
+    "heroClaim": "Entra a far parte della più grande rete di centri di abbronzatura senza raggi UV.",
     "heroLead": "Abbronzatura dall’aspetto naturale senza raggi UV,",
     "heroAccent": "pronta a generare fatturato nel tuo centro",
     "heroText": "Sedute rapide, margine elevato fin dalla prima seduta e un sistema completo pronto a lavorare nel tuo centro.",
@@ -966,8 +967,8 @@
     "qualityLead": "Produzione in Portogallo",
     "qualityAccent": "e conformità europea",
     "qualityParagraphs": [
-      "Da oltre 10 anni Sun BioTan® sviluppa e produce in Portogallo soluzioni professionali, con controllo diretto su formulazione, qualità e tracciabilità.",
-      "I nostri prodotti rispettano il regolamento (CE) n. 1223/2009 sui prodotti cosmetici, sono notificati al Portale di notifica dei prodotti cosmetici (CPNP) e sono soggetti alla vigilanza delle autorità competenti, tra cui INFARMED in Portogallo."
+      "Da oltre 10 anni Sun BioTan® sviluppa e produce in Portogallo soluzioni professionali, con controllo diretto su formula, qualità e tracciabilità.",
+      "I nostri prodotti rispettano i requisiti del Regolamento (CE) n. 1223/2009 sui prodotti cosmetici e sono debitamente notificati nel Portale europeo di notifica dei prodotti cosmetici (CPNP)."
     ],
     "treatmentEyebrow": "Il trattamento",
     "treatmentLead": "Sei ragioni",
@@ -1012,7 +1013,7 @@
       "benefits": [
         {
           "title": "Risultato visibile dalla prima applicazione",
-          "text": "L’effetto immediato è visibile dalla prima applicazione. Nelle ore successive il colore acquista intensità e profondità, per un risultato naturale e uniforme. L’asciugatura rapida facilita il lavoro in cabina, rende il trattamento più confortevole e non macchia i vestiti."
+          "text": "Offre un effetto “flash” visibile fin dalla prima applicazione. Il tono guadagna intensità e definizione nelle ore successive, in un’evoluzione graduale fino a raggiungere un risultato naturale, uniforme e autentico. L’asciugatura rapida facilita il lavoro della professionista, rende il trattamento più confortevole per la cliente e non macchia i vestiti."
         },
         {
           "title": "Senza esposizione ai raggi UV",
@@ -1073,7 +1074,7 @@
       "system": [
         {
           "title": "Attrezzatura",
-          "text": "Attrezzatura professionale pronta a funzionare nel tuo centro, senza lavori. Include aerografi di microdiffusione ad alta precisione."
+          "text": "Sistema professionale di microdiffusione completo, pronto a funzionare nel tuo centro senza bisogno di lavori, per un’applicazione precisa e uniforme."
         },
         {
           "title": "Prodotto",

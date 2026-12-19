@@ -955,6 +955,7 @@
     "heroEyebrow": "Acceso reservado · B2B",
     "heroGreeting": "Hola, {name}.",
     "heroKicker": "Fabricado en Portugal desde hace más de 10 años",
+    "heroClaim": "Forme parte de la mayor red de centros de bronceado sin rayos UV.",
     "heroLead": "Bronceado de aspecto natural sin rayos UV,",
     "heroAccent": "listo para generar ingresos en su centro",
     "heroText": "Sesiones rápidas, margen elevado desde la primera sesión y un sistema completo listo para trabajar en su centro.",
@@ -967,8 +968,8 @@
     "qualityLead": "Producción en Portugal",
     "qualityAccent": "y conformidad europea",
     "qualityParagraphs": [
-      "Desde hace más de 10 años, Sun BioTan® desarrolla y fabrica en Portugal soluciones profesionales con control directo de la fórmula, la calidad y la trazabilidad.",
-      "Nuestros productos cumplen el Reglamento (CE) n.º 1223/2009 sobre productos cosméticos, están notificados en el Portal de Notificación de Productos Cosméticos (CPNP) y se encuentran bajo la supervisión de las autoridades competentes, incluido INFARMED en Portugal."
+      "Desde hace más de 10 años, Sun BioTan® desarrolla y produce en Portugal soluciones profesionales, con control directo sobre la fórmula, la calidad y la trazabilidad.",
+      "Nuestros productos cumplen los requisitos del Reglamento (CE) n.º 1223/2009 sobre productos cosméticos y están debidamente notificados en el Portal Europeo de Notificación de Productos Cosméticos (CPNP)."
     ],
     "treatmentEyebrow": "El tratamiento",
     "treatmentLead": "Seis razones",
@@ -1013,7 +1014,7 @@
       "benefits": [
         {
           "title": "Resultado visible desde la primera aplicación",
-          "text": "El efecto inmediato se aprecia desde la primera aplicación. El tono gana intensidad y profundidad durante las horas siguientes hasta lograr un resultado de aspecto natural y uniforme. El secado rápido facilita la aplicación profesional, mejora la comodidad y no mancha la ropa."
+          "text": "Proporciona un efecto «flash» visible desde la primera aplicación. El tono gana intensidad y definición a lo largo de las horas, en una evolución gradual hasta alcanzar un resultado natural, uniforme y auténtico. El secado rápido facilita el trabajo de la profesional, hace el tratamiento más cómodo para la clienta y no mancha la ropa."
         },
         {
           "title": "Sin exposición a rayos UV",
@@ -1074,7 +1075,7 @@
       "system": [
         {
           "title": "Equipamiento",
-          "text": "Equipamiento profesional listo para trabajar en su centro, sin necesidad de obras. Incluye aerógrafos de microdifusión de alta precisión."
+          "text": "Sistema profesional de microdifusión completo, listo para funcionar en su centro sin necesidad de obras, para una aplicación precisa y uniforme."
         },
         {
           "title": "Producto",

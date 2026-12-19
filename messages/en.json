@@ -954,6 +954,7 @@
     "heroEyebrow": "Reserved access · B2B",
     "heroGreeting": "Hello, {name}.",
     "heroKicker": "Made in Portugal for over 10 years",
+    "heroClaim": "Join the largest network of UV-free tanning centres.",
     "heroLead": "Natural-looking UV-free tanning,",
     "heroAccent": "ready to generate revenue for your centre",
     "heroText": "Quick sessions, a high margin from the first appointment and a complete system ready to use in your centre.",
@@ -966,8 +967,8 @@
     "qualityLead": "Made in Portugal",
     "qualityAccent": "in line with EU cosmetics requirements",
     "qualityParagraphs": [
-      "For over 10 years, Sun BioTan® has developed and manufactured professional solutions in Portugal, with direct control over formulation, quality and traceability.",
-      "Our products comply with Regulation (EC) No 1223/2009 on cosmetic products, are notified through the Cosmetic Products Notification Portal (CPNP) and are subject to oversight by the relevant authorities, including INFARMED in Portugal."
+      "For more than 10 years, Sun BioTan® has been developing and manufacturing professional solutions in Portugal, with direct control over the formula, quality and traceability.",
+      "Our products comply with the requirements of Regulation (EC) No 1223/2009 on cosmetic products and are duly notified on the Cosmetic Products Notification Portal (CPNP)."
     ],
     "treatmentEyebrow": "The treatment",
     "treatmentLead": "Six reasons",
@@ -1012,7 +1013,7 @@
       "benefits": [
         {
           "title": "Visible results from the first application",
-          "text": "The immediate effect is visible from the first application. The colour deepens over the following hours for an even, natural-looking finish. Fast drying makes the treatment easier to perform, improves client comfort and does not stain clothing."
+          "text": "Delivers a visible “flash” effect from the very first application. The tone gains intensity and definition over the following hours, evolving gradually to a natural, even and authentic result. Quick drying makes the professional’s work easier, makes the treatment more comfortable for the client and does not stain clothing."
         },
         {
           "title": "No UV exposure",
@@ -1073,7 +1074,7 @@
       "system": [
         {
           "title": "Equipment",
-          "text": "Professional equipment ready to use in your centre without building work. Includes high-precision airbrushes for fine mist application."
+          "text": "Complete professional microdiffusion system, ready to operate in your centre with no building work required, for a precise and even application."
         },
         {
           "title": "Product",

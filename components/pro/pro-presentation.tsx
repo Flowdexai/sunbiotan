@@ -318,6 +318,7 @@ export function ProPresentation({ firstName, whatsappUrl }: ProPresentationProps
                 </p>
               )}
               <p className="text-sm tracking-[0.12em] uppercase font-medium text-sunbiotan-200 mb-4">{t('heroKicker')}</p>
+              <p className="font-display italic text-sunbiotan-300 text-lg md:text-2xl leading-snug text-balance max-w-2xl mb-6">{t('heroClaim')}</p>
               <h1 className="max-w-4xl font-display font-light leading-[1.08] tracking-tight text-balance text-[clamp(2rem,4.8vw,3.9rem)] text-sunbiotan-50 mb-6 md:mb-8">
                 {t('heroLead')} <em className="italic text-sunbiotan-300">{t('heroAccent')}</em>
               </h1>
