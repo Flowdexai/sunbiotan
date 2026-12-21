@@ -831,7 +831,7 @@
       },
       {
         "value": "The largest network",
-        "label": "of Authorised Centres"
+        "label": "of UV-free tanning centres"
       },
       {
         "value": "UV-free",
@@ -890,13 +890,18 @@
     ],
     "networkEyebrow": "Sun BioTan® network",
     "networkLead": "The largest network",
-    "networkAccent": "of Authorised Centres",
+    "networkAccent": "of UV-free tanning centres",
     "networkText": "Clients look for their nearest centre on the official Sun BioTan® map. Your centre becomes part of that network.",
     "networkCta": "See the centre map",
+    "resultsEyebrow": "Real results",
+    "resultsLead": "See the result",
+    "resultsAccent": "on video and in photos",
+    "resultsText": "Videos and photos of applications with the Sun BioTan® system: the effect visible from the first application, on a natural tan.",
+    "resultsCta": "View results",
     "formEyebrow": "Private presentation",
     "formLead": "Access the",
     "formAccent": "presentation",
-    "formSubtitle": "Enter your centre’s details. The presentation opens straight away and stays available for {minutes} minutes.",
+    "formSubtitle": "Enter your centre’s details. The presentation opens immediately. Limited-time access.",
     "accessHint": "Fill in the form to access the presentation.",
     "requiredNote": "* Required",
     "labelName": "Name",
@@ -962,7 +967,6 @@
       "EU compliance · CPNP notification",
       "Complete system with in-person training"
     ],
-    "heroSecondaryCta": "What’s included when you become an Authorised Centre",
     "qualityEyebrow": "Quality and compliance",
     "qualityLead": "Made in Portugal",
     "qualityAccent": "in line with EU cosmetics requirements",

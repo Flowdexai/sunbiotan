@@ -1,15 +1,16 @@
 'use client';
 
 // Página pública del flujo profesional: hero → por qué → cómo funciona →
-// red de centros → formulario. Ritmo de fondos: oscuro (imagen) / crema /
-// oscuro (gradiente) / arena / crema; nunca dos contiguas iguales.
+// red de centros → resultados → formulario. Ritmo de fondos: oscuro (imagen) /
+// crema / oscuro (gradiente) / arena / oscuro (gradiente) / crema; nunca dos contiguas iguales.
 
 import { m } from 'framer-motion';
 import { ArrowRight, GraduationCap, Sparkles, Package, MapPin, Leaf, Handshake } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { SectionEyebrow } from '@/components/ui/section-eyebrow';
-import { PRO_SESSION_MINUTES, type ProFlow } from '@/lib/pro/config';
+import type { ProFlow } from '@/lib/pro/config';
+import { RESULTS_BASE } from '@/lib/results/config';
 import { ProForm } from './pro-form';
 import { BG, CARD_HOVER, EASE, PRIMARY_BUTTON, Reveal, SectionHeader } from './ui';
 
@@ -141,7 +142,21 @@ export function ProLanding({ flow }: { flow: ProFlow }) {
         </div>
       </section>
 
-      {/* 5. Formulario — crema */}
+      {/* 5. Resultados — oscuro (gradiente). Lleva a la página de resultados; sin rastreo. */}
+      <section className={`py-16 md:py-24 ${BG.darkGradient}`}>
+        <div className="container mx-auto px-4 sm:px-6">
+          <SectionHeader tone="dark" eyebrow={t('resultsEyebrow')} lead={t('resultsLead')} accent={t('resultsAccent')} />
+          <Reveal className="max-w-3xl mx-auto rounded-2xl border border-sunbiotan-300/30 bg-white/5 p-6 md:p-10 text-center">
+            <p className="text-base md:text-lg leading-relaxed text-sunbiotan-100 mb-8">{t('resultsText')}</p>
+            <Link href={RESULTS_BASE} className={`${PRIMARY_BUTTON} cursor-pointer`}>
+              <span>{t('resultsCta')}</span>
+              <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5" strokeWidth={2.25} aria-hidden="true" />
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 6. Formulario — crema */}
       <section id="formulario" className={`py-16 md:py-24 scroll-mt-16 ${BG.cream}`}>
         <div className="container mx-auto px-4 sm:px-6">
           <SectionHeader
@@ -149,7 +164,7 @@ export function ProLanding({ flow }: { flow: ProFlow }) {
             eyebrow={t('formEyebrow')}
             lead={t('formLead')}
             accent={t('formAccent')}
-            intro={t('formSubtitle', { minutes: PRO_SESSION_MINUTES })}
+            intro={t('formSubtitle')}
           />
           <Reveal className="max-w-xl mx-auto">
             <div className="relative bg-white border border-sunbiotan-200 rounded-2xl p-5 sm:p-8 shadow-sm">

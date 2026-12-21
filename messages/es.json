@@ -832,7 +832,7 @@
       },
       {
         "value": "La mayor red",
-        "label": "de Centros Autorizados"
+        "label": "de centros de bronceado sin rayos UV"
       },
       {
         "value": "Sin rayos UV",
@@ -891,13 +891,18 @@
     ],
     "networkEyebrow": "Red Sun BioTan®",
     "networkLead": "La mayor red",
-    "networkAccent": "de Centros Autorizados",
+    "networkAccent": "de centros de bronceado sin rayos UV",
     "networkText": "Los clientes buscan el centro más cercano en el mapa oficial Sun BioTan®. Su centro pasa a formar parte de esa red.",
     "networkCta": "Ver el mapa de centros",
+    "resultsEyebrow": "Resultados reales",
+    "resultsLead": "Vea el resultado",
+    "resultsAccent": "en vídeo y fotografía",
+    "resultsText": "Vídeos y fotografías de aplicaciones con el sistema Sun BioTan®: el efecto visible desde la primera aplicación, en un bronceado natural.",
+    "resultsCta": "Ver resultados",
     "formEyebrow": "Presentación reservada",
     "formLead": "Acceda a la",
     "formAccent": "presentación",
-    "formSubtitle": "Complete los datos de su centro. La presentación se abre al instante y está disponible durante {minutes} minutos.",
+    "formSubtitle": "Complete los datos de su centro. La presentación se abre de inmediato. Acceso por tiempo limitado.",
     "accessHint": "Complete el formulario para acceder a la presentación.",
     "requiredNote": "* Obligatorio",
     "labelName": "Nombre",
@@ -963,7 +968,6 @@
       "Conformidad europea · Notificación CPNP",
       "Sistema completo con formación presencial"
     ],
-    "heroSecondaryCta": "Qué incluye ser Centro Autorizado",
     "qualityEyebrow": "Calidad y conformidad",
     "qualityLead": "Producción en Portugal",
     "qualityAccent": "y conformidad europea",

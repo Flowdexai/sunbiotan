@@ -333,14 +333,6 @@ export function ProPresentation({ firstName, whatsappUrl }: ProPresentationProps
                   </li>
                 ))}
               </ul>
-              {/* Secundario sin rastreo: ancla a #sistema (su scroll-mt compensa la navbar fija). */}
-              <a
-                href="#sistema"
-                className="mt-10 md:mt-12 inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 px-6 py-3 rounded-full border-[1.5px] border-sunbiotan-300 text-sunbiotan-100 text-[13px] tracking-[0.12em] uppercase font-semibold transition-colors hover:bg-sunbiotan-300 hover:text-sunbiotan-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sunbiotan-300"
-              >
-                {t('heroSecondaryCta')}
-                <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={2.25} aria-hidden="true" />
-              </a>
             </m.div>
           </div>
         </section>
