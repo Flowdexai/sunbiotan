@@ -94,12 +94,6 @@ export function Navbar({ forceOpaque = false }: NavbarProps) {
             <div className="w-[340px] hidden md:flex items-center gap-3 justify-end">
               <LocaleSwitcher />
               <Link
-                href="/login"
-                className="inline-flex items-center px-4 py-2 border border-sunbiotan-100/50 text-sunbiotan-50 hover:border-sunbiotan-100/80 hover:text-white text-[11px] tracking-[0.18em] uppercase font-medium rounded-full transition-all duration-300 hover:bg-white/5"
-              >
-                {t('login')}
-              </Link>
-              <Link
                 href="/mapa-centros"
                 className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-[#e8cf9c] to-sunbiotan-400 hover:from-[#f0dcae] hover:to-[#dcc395] text-sunbiotan-950 text-[11px] tracking-[0.18em] uppercase font-bold rounded-full transition-all duration-300 shadow-lg hover:shadow-sunbiotan-500/25 hover:scale-105 group"
               >
@@ -145,21 +139,7 @@ export function Navbar({ forceOpaque = false }: NavbarProps) {
                   {link.label}
                 </Link>
               ))}
-              <Link
-                href="/profissionais"
-                onClick={() => setMobileOpen(false)}
-                className="text-sm tracking-[0.2em] uppercase font-medium text-sunbiotan-300 hover:text-sunbiotan-200 transition-colors"
-              >
-                {t('professionalArea')}
-              </Link>
               <div className="flex flex-col gap-3 mt-2">
-                <Link
-                  href="/login"
-                  onClick={() => setMobileOpen(false)}
-                  className="inline-flex items-center justify-center px-6 py-3 border border-sunbiotan-100/50 text-sunbiotan-50 text-xs tracking-[0.18em] uppercase font-medium rounded-full"
-                >
-                  {t('login')}
-                </Link>
                 <Link
                   href="/mapa-centros"
                   onClick={() => setMobileOpen(false)}

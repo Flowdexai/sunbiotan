@@ -1,6 +1,6 @@
-// Ruta de PRUEBA de la página de resultados (vídeos + fotos).
-// Wrapper fino: todo vive en components/results/*. noindex, fuera del sitemap,
-// sin canonical/hreflang y sin enlaces desde el sitio. Base en lib/results/config.ts.
+// Página pública de resultados (vídeos + fotos).
+// Wrapper fino: todo vive en components/results/*. Indexable, con canonical y
+// hreflang (components/results/metadata.ts) y en el sitemap. Base en lib/results/config.ts.
 // Contenido: public.results_items (lib/results/data.ts). revalidate = 60 como red de
 // seguridad y revalidación inmediata desde /dashboard/resultados (lib/results/revalidate.ts).
 // OJO: hoy todo app/[locale] se renderiza bajo demanda (el layout usa next-intl sin
@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return resultsMetadata(locale);
 }
 
-export default async function ResultadosTestPage() {
+export default async function ResultadosPage() {
   const { videos, photos } = await getResultsContent();
   return (
     <>

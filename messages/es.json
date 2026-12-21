@@ -26,9 +26,7 @@
     "centros": "Centros",
     "profissionais": "Profesionales",
     "contacto": "Contacto",
-    "login": "Login",
     "findCenter": "Encontrar Centro",
-    "professionalArea": "Área Profesional",
     "menu": "Menú"
   },
   "LocaleSwitcher": {
@@ -46,7 +44,6 @@
     "inicio": "Inicio",
     "sobreNos": "Sobre nosotros",
     "centros": "Centros",
-    "professionalArea": "Área Profesional",
     "location": "Europa",
     "allRights": "Todos los derechos reservados.",
     "slogan": "Bronceado natural. Resultados profesionales.",
@@ -229,6 +226,13 @@
       "03": { "title": "Resultado Ideal", "description": "Al día siguiente, el color alcanza su punto perfecto: natural, uniforme y radiante." },
       "04": { "title": "7 a 9 Días", "description": "El bronceado se mantiene durante 7 a 9 días, según el tipo de piel y los cuidados posteriores." }
     }
+  },
+  "ResultsTeaser": {
+    "eyebrow": "Resultados Reales",
+    "lead": "Mira el resultado",
+    "accent": "en vídeo y fotografía",
+    "text": "Vídeos y fotografías de aplicaciones con el sistema Sun BioTan®: el efecto visible desde la primera aplicación, en un bronceado natural.",
+    "cta": "Ver Resultados"
   },
   "VideoSection": {
     "eyebrow": "El Arte de la Aplicación",
@@ -894,11 +898,6 @@
     "networkAccent": "de centros de bronceado sin rayos UV",
     "networkText": "Los clientes buscan el centro más cercano en el mapa oficial Sun BioTan®. Su centro pasa a formar parte de esa red.",
     "networkCta": "Ver el mapa de centros",
-    "resultsEyebrow": "Resultados reales",
-    "resultsLead": "Vea el resultado",
-    "resultsAccent": "en vídeo y fotografía",
-    "resultsText": "Vídeos y fotografías de aplicaciones con el sistema Sun BioTan®: el efecto visible desde la primera aplicación, en un bronceado natural.",
-    "resultsCta": "Ver resultados",
     "formEyebrow": "Presentación reservada",
     "formLead": "Acceda a la",
     "formAccent": "presentación",

@@ -1,7 +1,7 @@
 // POST /api/profissionais/acesso
 // Formulario profesional: guarda/actualiza el lead, avisa internamente y abre
-// la presentación con la cookie firmada `pro_access` (sin renovación; duración según el flow: live 30 min, test 30 días
-// temporal — ver proSessionMinutes en lib/pro/config.ts).
+// la presentación con la cookie firmada `pro_access` (sin renovación; 30 min —
+// PRO_SESSION_MINUTES en lib/pro/config.ts). Flujo siempre 'live': body.flow se ignora.
 import { NextResponse } from 'next/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { getClientIp, hashIp } from '@/lib/http/request';
@@ -69,8 +69,9 @@ export async function POST(req: Request) {
     return invalid();
   }
 
-  const flow: ProFlow = body.flow === 'test' ? 'test' : 'live';
-  const isTest = flow === 'test';
+  // Solo existe el flujo live: lo que mande el cliente en body.flow no cuenta.
+  const flow: ProFlow = 'live';
+  const isTest = false;
   const locale = normalizeLocale(body.locale);
 
   const result = validateProForm(body);
@@ -92,10 +93,10 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'server' }, { status: 500 });
   }
 
-  // ---- Rate limit por ip_hash (eventos 'form' del mismo flow) -------------
+  // ---- Rate limit por ip_hash (eventos 'form' de leads reales) ------------
   const ip = getClientIp(req);
   const ipHash = hashIp(ip);
-  const limit = PRO_RATE_LIMIT_PER_HOUR[flow];
+  const limit = PRO_RATE_LIMIT_PER_HOUR;
   if (ipHash) {
     const since = new Date(Date.now() - HOUR_MS).toISOString();
     const { count, error } = await supabase
@@ -142,10 +143,10 @@ export async function POST(req: Request) {
 
   // ---- Aviso interno -------------------------------------------------------
   // Nuevo: siempre. Existente: si el último aviso fue hace más de 7 días.
-  // Pruebas: siempre. Un fallo de aviso no cambia la respuesta.
+  // Un fallo de aviso no cambia la respuesta.
   const lastNotified = row.last_notified_at ? Date.parse(row.last_notified_at) : NaN;
   const stale = !Number.isFinite(lastNotified) || Date.now() - lastNotified > PRO_RENOTIFY_DAYS * 86_400_000;
-  if (row.is_new || isTest || stale) {
+  if (row.is_new || stale) {
     try {
       const { data: lead } = await supabase
         .from('pro_leads')

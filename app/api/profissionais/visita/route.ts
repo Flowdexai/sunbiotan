@@ -5,7 +5,7 @@ import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { getClientIp, hashIp } from '@/lib/http/request';
-import { PRO_COOKIE, readProSession } from '@/lib/pro/session';
+import { PRO_COOKIE, readProSession, sessionFlow } from '@/lib/pro/session';
 import { PRO_VIEW_MIN_INTERVAL_MINUTES } from '@/lib/pro/config';
 
 export const runtime = 'nodejs';
@@ -14,7 +14,8 @@ export const dynamic = 'force-dynamic';
 export async function POST(req: Request) {
   const store = await cookies();
   const session = readProSession(store.get(PRO_COOKIE)?.value);
-  if (!session) return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
+  // Las cookies de la fase de prueba (t:1) ya no valen.
+  if (!session || sessionFlow(session) !== 'live') return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
 
   let supabase;
   try {

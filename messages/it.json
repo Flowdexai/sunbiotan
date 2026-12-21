@@ -25,9 +25,7 @@
     "centros": "Centri",
     "profissionais": "Professionisti",
     "contacto": "Contatto",
-    "login": "Login",
     "findCenter": "Trova un Centro",
-    "professionalArea": "Area Professionale",
     "menu": "Menu"
   },
   "LocaleSwitcher": {
@@ -45,7 +43,6 @@
     "inicio": "Home",
     "sobreNos": "Chi siamo",
     "centros": "Centri",
-    "professionalArea": "Area Professionale",
     "location": "Europa",
     "allRights": "Tutti i diritti riservati.",
     "slogan": "Abbronzatura naturale. Risultati professionali.",
@@ -228,6 +225,13 @@
       "03": { "title": "Risultato Ideale", "description": "Il giorno seguente, il colore raggiunge il suo punto perfetto: naturale, uniforme e radioso." },
       "04": { "title": "Da 7 a 9 Giorni", "description": "L'abbronzatura si mantiene per 7–9 giorni, in base al tipo di pelle e alle cure successive." }
     }
+  },
+  "ResultsTeaser": {
+    "eyebrow": "Risultati Reali",
+    "lead": "Guarda il risultato",
+    "accent": "in video e in fotografia",
+    "text": "Video e fotografie di applicazioni con il sistema Sun BioTan®: l'effetto visibile fin dalla prima applicazione, per un'abbronzatura naturale.",
+    "cta": "Vedi i Risultati"
   },
   "VideoSection": {
     "eyebrow": "L'Arte dell'Applicazione",
@@ -893,11 +897,6 @@
     "networkAccent": "di centri di abbronzatura senza raggi UV",
     "networkText": "I clienti cercano il centro più vicino sulla mappa ufficiale Sun BioTan®. Il Suo centro entra a far parte di questa rete.",
     "networkCta": "Vedere la mappa dei centri",
-    "resultsEyebrow": "Risultati reali",
-    "resultsLead": "Guardi il risultato",
-    "resultsAccent": "in video e in fotografia",
-    "resultsText": "Video e fotografie di applicazioni con il sistema Sun BioTan®: l’effetto visibile fin dalla prima applicazione, per un’abbronzatura naturale.",
-    "resultsCta": "Vedere i risultati",
     "formEyebrow": "Presentazione riservata",
     "formLead": "Acceda alla",
     "formAccent": "presentazione",

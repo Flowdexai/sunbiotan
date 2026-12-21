@@ -4,7 +4,7 @@ import { SITE_URL, localizedHref, hreflangLanguages } from '@/lib/seo';
 
 // Indexable, public routes (without locale prefix). Auth areas and noindex
 // pages (login, dashboard, portal, video, cookies, privacidade) are excluded.
-const ROUTES = ['', '/profissionais', '/mapa-centros'];
+const ROUTES = ['', '/profissionais', '/mapa-centros', '/resultados'];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();

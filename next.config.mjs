@@ -87,13 +87,12 @@ const SECURITY_HEADERS = [
 ];
 
 /*
- * Flujo profesional (formulario → presentación reservada). Mismas bases que
- * PRO_BASES en lib/pro/config.ts: si cambian en el swap, cambiar las dos.
- *   · test: todo el subárbol noindex/nofollow (la ruta no se publica en ningún lado).
- *   · presentación (test y live): sin caché compartida y noindex.
- * No se agrega Disallow en robots.txt a propósito: publicaría las rutas.
+ * Flujo profesional (formulario → presentación reservada). Mismas rutas que
+ * PRO_BASE y PRO_PRESENTATION_SEGMENT en lib/pro/config.ts: si cambian, cambiar las dos.
+ * La landing (/profissionais) es indexable; la presentación va sin caché compartida
+ * y noindex. No se agrega Disallow en robots.txt a propósito: publicaría la ruta.
  */
-const PRO_BASES = { test: '/profissionais-test', live: '/profissionais' };
+const PRO_BASE = '/profissionais';
 const PRO_PRESENTATION = '/apresentacao';
 // Prefijos de idioma explícitos (pt va sin prefijo: localePrefix 'as-needed').
 const LOCALE_PREFIX = '/:locale(es|en|it|fr)';
@@ -101,31 +100,29 @@ const LOCALE_PREFIX = '/:locale(es|en|it|fr)';
 const NOINDEX = { key: 'X-Robots-Tag', value: 'noindex, nofollow' };
 
 function proHeaders() {
-  const testTree = [`${PRO_BASES.test}/:path*`, `${LOCALE_PREFIX}${PRO_BASES.test}/:path*`].map((source) => ({
+  return [`${PRO_BASE}${PRO_PRESENTATION}`, `${LOCALE_PREFIX}${PRO_BASE}${PRO_PRESENTATION}`].map((source) => ({
     source,
-    headers: [NOINDEX],
+    headers: [{ key: 'Cache-Control', value: 'private, no-store' }, NOINDEX],
   }));
-  const presentation = Object.values(PRO_BASES).flatMap((base) =>
-    [`${base}${PRO_PRESENTATION}`, `${LOCALE_PREFIX}${base}${PRO_PRESENTATION}`].map((source) => ({
-      source,
-      headers: [{ key: 'Cache-Control', value: 'private, no-store' }, NOINDEX],
-    }))
-  );
-  return [...testTree, ...presentation];
 }
 
 /*
- * Página de resultados (prueba). Misma base que RESULTS_BASE en
- * lib/results/config.ts: si cambia en el swap, cambiar las dos.
- * Todo el subárbol noindex/nofollow (`:path*` también cubre la base sola).
+ * TEMPORAL: las rutas de la fase de prueba redirigen (307) a las definitivas, con y
+ * sin prefijo de idioma. Corren antes del middleware de next-intl, que después
+ * resuelve el idioma del destino (pt sin prefijo). Destinos: PRO_BASE arriba y
+ * RESULTS_BASE en lib/results/config.ts.
  */
-const RESULTS_BASE = '/resultados-test';
+const TEST_REDIRECTS = [
+  ['/profissionais-test', PRO_BASE],
+  [`/profissionais-test${PRO_PRESENTATION}`, `${PRO_BASE}${PRO_PRESENTATION}`],
+  ['/resultados-test', '/resultados'],
+];
 
-function resultsHeaders() {
-  return [`${RESULTS_BASE}/:path*`, `${LOCALE_PREFIX}${RESULTS_BASE}/:path*`].map((source) => ({
-    source,
-    headers: [NOINDEX],
-  }));
+function testRedirects() {
+  return TEST_REDIRECTS.flatMap(([from, to]) => [
+    { source: from, destination: to, permanent: false },
+    { source: `${LOCALE_PREFIX}${from}`, destination: `/:locale${to}`, permanent: false },
+  ]);
 }
 
 /** @type {import('next').NextConfig} */
@@ -152,8 +149,10 @@ const nextConfig = {
         headers: SECURITY_HEADERS,
       },
       ...proHeaders(),
-      ...resultsHeaders(),
     ];
+  },
+  async redirects() {
+    return testRedirects();
   },
 };
 

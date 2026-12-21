@@ -5,10 +5,11 @@
 // lib/results/data.ts; aquí solo quedan tipos, rutas y límites.
 
 /**
- * Ruta base (sin prefijo de idioma). Si cambia, actualizar también
- * RESULTS_BASE en next.config.mjs (header X-Robots-Tag).
+ * Ruta base (sin prefijo de idioma). Si cambia, actualizar también el destino
+ * de la redirección temporal de la ruta de prueba en next.config.mjs y ROUTES
+ * en app/sitemap.ts.
  */
-export const RESULTS_BASE = '/resultados-test';
+export const RESULTS_BASE = '/resultados';
 
 /** Bucket público de Supabase Storage con los archivos. */
 export const RESULTS_BUCKET = 'results';

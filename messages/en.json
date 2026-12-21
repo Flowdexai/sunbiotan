@@ -25,9 +25,7 @@
     "centros": "Centres",
     "profissionais": "Professionals",
     "contacto": "Contact",
-    "login": "Login",
     "findCenter": "Find a Centre",
-    "professionalArea": "Professional Area",
     "menu": "Menu"
   },
   "LocaleSwitcher": {
@@ -45,7 +43,6 @@
     "inicio": "Home",
     "sobreNos": "About us",
     "centros": "Centres",
-    "professionalArea": "Professional Area",
     "location": "Europe",
     "allRights": "All rights reserved.",
     "slogan": "Natural tan. Professional results.",
@@ -228,6 +225,13 @@
       "03": { "title": "Ideal Result", "description": "The following day, the colour reaches its perfect point: natural, even, and radiant." },
       "04": { "title": "7 to 9 Days", "description": "The tan lasts 7 to 9 days, depending on skin type and subsequent care." }
     }
+  },
+  "ResultsTeaser": {
+    "eyebrow": "Real Results",
+    "lead": "See the result",
+    "accent": "on video and in photos",
+    "text": "Videos and photos of applications with the Sun BioTan® system: the effect visible from the first application, on a natural tan.",
+    "cta": "View Results"
   },
   "VideoSection": {
     "eyebrow": "The Art of Application",
@@ -893,11 +897,6 @@
     "networkAccent": "of UV-free tanning centres",
     "networkText": "Clients look for their nearest centre on the official Sun BioTan® map. Your centre becomes part of that network.",
     "networkCta": "See the centre map",
-    "resultsEyebrow": "Real results",
-    "resultsLead": "See the result",
-    "resultsAccent": "on video and in photos",
-    "resultsText": "Videos and photos of applications with the Sun BioTan® system: the effect visible from the first application, on a natural tan.",
-    "resultsCta": "View results",
     "formEyebrow": "Private presentation",
     "formLead": "Access the",
     "formAccent": "presentation",

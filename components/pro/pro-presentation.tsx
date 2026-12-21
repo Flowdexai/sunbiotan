@@ -28,8 +28,8 @@ interface Figure { value: string; label: string }
 
 export interface ProPresentationProps {
   /**
-   * Primer nombre del lead, para el saludo. `null` = sin lead (flujo de prueba abierto,
-   * PRO_PRESENTATION_OPEN_TEST): sin saludo y sin registrar visita ni clics.
+   * Primer nombre del lead, para el saludo. `null` = sin lead (hoy ninguna ruta lo usa:
+   * la presentación exige sesión): sin saludo y sin registrar visita ni clics.
    */
   firstName: string | null;
   /** wa.me con el mensaje prearmado (del lead, o el genérico del sitio si no hay lead). */

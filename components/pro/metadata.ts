@@ -1,6 +1,6 @@
 // Metadata de las rutas del flujo profesional.
-//   · test: noindex/nofollow y SIN canonical/hreflang (el layout pone los de
-//     la home; `alternates: {}` los reemplaza por nada).
+//   · test: sin uso desde el paso a producción (ninguna ruta lo pide). Si se usa:
+//     noindex/nofollow y SIN canonical/hreflang (`alternates: {}` quita los del layout).
 //   · live: página pública indexable con canonical/hreflang propios.
 //   · presentación: siempre noindex, sin alternates.
 import type { Metadata } from 'next';
@@ -26,7 +26,7 @@ export async function proLandingMetadata(locale: string, flow: ProFlow): Promise
     };
   }
 
-  const path = proBase(flow);
+  const path = proBase();
   return {
     title,
     description,

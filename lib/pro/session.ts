@@ -10,7 +10,7 @@
 import 'server-only';
 import { createHmac, timingSafeEqual } from 'crypto';
 import { normalizeLocale, type AppLocale } from '@/lib/auth/links';
-import { proSessionMinutes, type ProFlow } from './config';
+import { PRO_SESSION_MINUTES, type ProFlow } from './config';
 
 export const PRO_COOKIE = 'pro_access';
 export const PRO_SECRET_MIN_LENGTH = 32;
@@ -92,15 +92,15 @@ export function decodeProSession(token: string | null | undefined, secret: strin
 }
 
 /**
- * Nueva sesión: expira proSessionMinutes(flow) después de `nowMs` (live 30 min;
- * test 30 días, temporal). El Max-Age de la cookie sale de este exp (proCookieOptions).
+ * Nueva sesión: expira PRO_SESSION_MINUTES (30 min) después de `nowMs`.
+ * El Max-Age de la cookie sale de este exp (proCookieOptions).
  */
 export function newProSession(leadId: string, locale: AppLocale, flow: ProFlow, nowMs = Date.now()): ProSession {
   return {
     leadId,
     locale,
     isTest: flow === 'test',
-    exp: Math.floor(nowMs / 1000) + proSessionMinutes(flow) * 60,
+    exp: Math.floor(nowMs / 1000) + PRO_SESSION_MINUTES * 60,
   };
 }
 

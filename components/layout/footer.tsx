@@ -15,7 +15,6 @@ export function Footer() {
     { label: t('inicio'), href: '/' },
     { label: t('sobreNos'), href: '/#sobre' },
     { label: t('centros'), href: '/mapa-centros' },
-    { label: t('professionalArea'), href: '/profissionais' },
   ];
 
   const legalLinks = [

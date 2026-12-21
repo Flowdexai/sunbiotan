@@ -1,33 +1,23 @@
+// Landing pública del flujo profesional (formulario → presentación reservada).
+// Wrapper fino: todo vive en components/pro/*. Indexable, con canonical y hreflang.
 import type { Metadata } from 'next';
-import { getTranslations } from 'next-intl/server';
 import { Navbar } from '@/components/layout/navbar';
 import { Footer } from '@/components/layout/footer';
-import { buildAlternates, localizedHref, OG_IMAGE } from '@/lib/seo';
-import { ProfissionaisContent } from './ProfissionaisContent';
+import { ProLanding } from '@/components/pro/pro-landing';
+import { proLandingMetadata } from '@/components/pro/metadata';
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
+const FLOW = 'live' as const;
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'ProfissionaisPage' });
-  const title = t('metaTitle');
-  const description = t('metaDescription');
-  return {
-    title,
-    description,
-    alternates: buildAlternates(locale, '/profissionais'),
-    openGraph: { title, description, url: localizedHref(locale, '/profissionais'), images: [OG_IMAGE] },
-    twitter: { title, description, card: 'summary', images: [OG_IMAGE.url] },
-  };
+  return proLandingMetadata(locale, FLOW);
 }
 
 export default function ProfissionaisPage() {
   return (
     <>
-      <Navbar forceOpaque />
-      <ProfissionaisContent />
+      <Navbar />
+      <ProLanding flow={FLOW} />
       <Footer />
     </>
   );

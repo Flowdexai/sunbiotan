@@ -5,7 +5,7 @@
 // Hostinger reinicia la app o levanta varias instancias, cada una cuenta por
 // su lado y los contadores se pierden al reiniciar. Sirve para frenar abuso
 // casual; para límites que tienen que ser exactos se cuenta en la base (como
-// hace /api/candidatura con partner_requests).
+// hace /api/profissionais/acesso con pro_lead_events).
 import 'server-only';
 
 const buckets = new Map<string, number[]>();

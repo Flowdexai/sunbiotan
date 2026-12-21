@@ -1,8 +1,9 @@
-// Metadata de la página de resultados: noindex/nofollow y SIN canonical/hreflang
-// (el layout pone los de la home; `alternates: {}` los reemplaza por nada).
+// Metadata de la página de resultados: indexable, con canonical y hreflang
+// propios (mismo helper que el resto de páginas públicas).
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
-import { OG_IMAGE } from '@/lib/seo';
+import { buildAlternates, localizedHref, OG_IMAGE } from '@/lib/seo';
+import { RESULTS_BASE } from '@/lib/results/config';
 
 export async function resultsMetadata(locale: string): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: 'ResultsPage' });
@@ -11,9 +12,8 @@ export async function resultsMetadata(locale: string): Promise<Metadata> {
   return {
     title,
     description,
-    robots: { index: false, follow: false, nocache: true },
-    alternates: {},
-    openGraph: { title, description, images: [OG_IMAGE] },
+    alternates: buildAlternates(locale, RESULTS_BASE),
+    openGraph: { title, description, url: localizedHref(locale, RESULTS_BASE), images: [OG_IMAGE] },
     twitter: { title, description, card: 'summary', images: [OG_IMAGE.url] },
   };
 }

@@ -162,7 +162,7 @@ export function ProForm({ flow }: { flow: ProFlow }) {
       }
     }
 
-    router.push(proPresentationPath(flow));
+    router.push(proPresentationPath());
   }
 
   const busy = status !== 'idle';
