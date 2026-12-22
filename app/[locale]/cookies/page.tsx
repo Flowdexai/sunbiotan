@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import { Navbar } from '@/components/layout/navbar';
 import { Footer } from '@/components/layout/footer';
 import { Link } from '@/i18n/navigation';
+import { CookiePreferencesButton } from '@/components/ui/cookie-preferences-button';
 
 export async function generateMetadata({
   params,
@@ -132,6 +133,46 @@ export default async function CookiesPage() {
               <p className="text-xs text-sunbiotan-500/50 font-light leading-relaxed mt-4 pl-1 border-l border-sunbiotan-700/30 ml-0.5">
                 {t('s2Note')}
               </p>
+
+              {/* Análisis y publicidad (Google): solo con consentimiento */}
+              <div className="mt-8 border border-sunbiotan-800/40 rounded-xl overflow-hidden">
+                <div className="px-5 py-3 bg-sunbiotan-900/30 border-b border-sunbiotan-800/30">
+                  <p className="text-[10px] tracking-[0.28em] uppercase text-sunbiotan-500/80 font-medium">
+                    {t('s2AnalyticsTitle')}
+                  </p>
+                </div>
+                <div className="divide-y divide-sunbiotan-800/20">
+                  {/* Cookie 5 — Google Analytics */}
+                  <div className="px-5 py-4">
+                    <p className="text-xs font-medium text-sunbiotan-300/80 mb-1 font-mono">
+                      {t('s2Cookie5Name')}
+                    </p>
+                    <p className="text-xs text-sunbiotan-500/60 font-light leading-relaxed">
+                      {t('s2Cookie5Purpose')}
+                    </p>
+                    <p className="text-[11px] text-sunbiotan-600/55 font-light mt-1 italic">
+                      {t('s2Cookie5Duration')}
+                    </p>
+                  </div>
+                  {/* Cookie 6 — Google Ads */}
+                  <div className="px-5 py-4">
+                    <p className="text-xs font-medium text-sunbiotan-300/80 mb-1 font-mono">
+                      {t('s2Cookie6Name')}
+                    </p>
+                    <p className="text-xs text-sunbiotan-500/60 font-light leading-relaxed">
+                      {t('s2Cookie6Purpose')}
+                    </p>
+                    <p className="text-[11px] text-sunbiotan-600/55 font-light mt-1 italic">
+                      {t('s2Cookie6Duration')}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <p className="text-sm text-sunbiotan-400/65 font-light leading-relaxed mt-6 mb-5">
+                {t('s2Consent')}
+              </p>
+              <CookiePreferencesButton label={t('s2PreferencesButton')} />
             </section>
 
             {/* Section 3 */}

@@ -9,7 +9,7 @@
 export const PRO_SESSION_MINUTES = 30;
 
 /** Versión de los textos de consentimiento que se guarda con cada lead. Cambiarla al editar los textos. */
-export const PRO_CONSENT_VERSION = '2026-11-18';
+export const PRO_CONSENT_VERSION = '2026-12-21';
 
 /**
  * Flujo del lead. Solo existe 'live'; 'test' queda en el tipo para reconocer (y
@@ -53,10 +53,10 @@ export const PRO_VIEW_MIN_INTERVAL_MINUTES = 5;
 export const PRO_WHATSAPP_CLICKS_PER_HOUR = 30;
 
 /**
- * Conversión de Google Ads del formulario profesional. Hoy es la misma
- * etiqueta que el formulario de contacto; se cambia acá si se crea una propia.
+ * Conversión de Google Ads propia del formulario profesional (acción separada).
+ * El formulario de contacto usa su propia etiqueta en components/sections/contact.tsx.
  */
-export const PRO_ADS_SEND_TO = 'AW-18244892935/zmTLCNSP_8AcEIfy6_tD';
+export const PRO_ADS_SEND_TO = 'AW-18244892935/nakTCPjP49EdEIfy6_tD';
 
 /** Evento de GA4 del envío del formulario profesional. */
 export const PRO_GA4_EVENT = 'pro_form_submit';

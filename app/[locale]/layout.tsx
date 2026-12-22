@@ -2,11 +2,11 @@ import { NextIntlClientProvider, hasLocale } from 'next-intl';
 import { getMessages, getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { Inter, Cormorant_Garamond } from 'next/font/google';
-import Script from 'next/script';
 import { routing } from '@/i18n/routing';
 import { buildAlternates, localizedHref, OG_IMAGE } from '@/lib/seo';
 import { WhatsAppButton } from '@/components/ui/whatsapp-button';
 import { CookieBanner } from '@/components/ui/cookie-banner';
+import { GoogleTags } from '@/components/analytics/google-tags';
 import { MotionProvider } from '@/components/motion-provider';
 import { CONTACT_PHONE } from '@/lib/contact';
 import type { Metadata } from 'next';
@@ -122,19 +122,8 @@ export default async function LocaleLayout({
             <CookieBanner />
           </MotionProvider>
         </NextIntlClientProvider>
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-C1R1VVSYX7"
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-C1R1VVSYX7');
-            gtag('config', 'AW-18244892935');
-          `}
-        </Script>
+        {/* Google Analytics + Ads: solo después del consentimiento (cookie-consent-v2). */}
+        <GoogleTags />
       </body>
     </html>
   );

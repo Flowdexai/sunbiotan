@@ -4,27 +4,29 @@ import { useState, useEffect } from 'react';
 import { AnimatePresence, m } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
+import { OPEN_PREFERENCES_EVENT, readConsent, writeConsent } from '@/lib/cookie-consent';
 
 export function CookieBanner() {
   const t = useTranslations('CookieBanner');
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    try {
-      const consent = localStorage.getItem('cookie-consent');
-      if (!consent) setVisible(true);
-    } catch {
-      // localStorage not available
-    }
+    // Sin elección guardada (clave v2) → se muestra. La clave vieja se ignora.
+    if (!readConsent()) setVisible(true);
+
+    // «Alterar preferências de cookies» en la Política de Cookies.
+    const open = () => setVisible(true);
+    window.addEventListener(OPEN_PREFERENCES_EVENT, open);
+    return () => window.removeEventListener(OPEN_PREFERENCES_EVENT, open);
   }, []);
 
   const handleAccept = () => {
-    try { localStorage.setItem('cookie-consent', 'accepted'); } catch {}
+    writeConsent('accepted');
     setVisible(false);
   };
 
   const handleReject = () => {
-    try { localStorage.setItem('cookie-consent', 'rejected'); } catch {}
+    writeConsent('rejected');
     setVisible(false);
   };
 

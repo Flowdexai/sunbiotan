@@ -73,7 +73,8 @@ export function Contact() {
     // Envío descartado por el anti-spam: se muestra éxito pero no se mide conversión.
     if (data?.discarded) return;
 
-    if (typeof window !== 'undefined' && (window as any).gtag) {
+    // Google solo existe con consentimiento (components/analytics/google-tags.tsx).
+    if (typeof window !== 'undefined' && typeof (window as any).gtag === 'function') {
       (window as any).gtag('event', 'conversion', {
         send_to: 'AW-18244892935/zmTLCNSP_8AcEIfy6_tD',
       });

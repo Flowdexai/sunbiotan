@@ -91,7 +91,7 @@ export default async function PrivacidadePage() {
                     {t('s2Item1Text')}
                   </p>
                 </div>
-                {/* Professional form */}
+                {/* Professional form (presentation access) */}
                 <div className="border-l-2 border-sunbiotan-700/40 pl-5">
                   <h3 className="text-sm font-medium text-sunbiotan-300/80 mb-1.5">
                     {t('s2Item2Title')}
@@ -100,13 +100,13 @@ export default async function PrivacidadePage() {
                     {t('s2Item2Text')}
                   </p>
                 </div>
-                {/* Professional contact form (presentation access) */}
+                {/* Analytics and advertising (Google) — only with consent */}
                 <div className="border-l-2 border-sunbiotan-700/40 pl-5">
                   <h3 className="text-sm font-medium text-sunbiotan-300/80 mb-1.5">
-                    {t('s2Item5Title')}
+                    {t('s2Item3Title')}
                   </h3>
                   <p className="text-sm text-sunbiotan-500/60 font-light leading-relaxed">
-                    {t('s2Item5Text')}
+                    {t('s2Item3Text')}
                   </p>
                 </div>
                 {/* Geolocation — highlighted */}
@@ -115,10 +115,10 @@ export default async function PrivacidadePage() {
                     <MapPin className="h-4 w-4 text-sunbiotan-500/70 flex-shrink-0 mt-0.5" strokeWidth={1.5} />
                     <div>
                       <h3 className="text-sm font-medium text-sunbiotan-300/80 mb-2">
-                        {t('s2Item3Title')}
+                        {t('s2Item4Title')}
                       </h3>
                       <p className="text-sm text-sunbiotan-500/60 font-light leading-relaxed">
-                        {t('s2Item3Text')}
+                        {t('s2Item4Text')}
                       </p>
                     </div>
                   </div>
@@ -126,12 +126,12 @@ export default async function PrivacidadePage() {
                 {/* Cookies */}
                 <div className="border-l-2 border-sunbiotan-700/40 pl-5">
                   <h3 className="text-sm font-medium text-sunbiotan-300/80 mb-1.5">
-                    {t('s2Item4Title')}
+                    {t('s2Item5Title')}
                   </h3>
                   <p className="text-sm text-sunbiotan-500/60 font-light leading-relaxed">
-                    {t('s2Item4Text')}{' '}
+                    {t('s2Item5Text')}{' '}
                     <Link href="/cookies" className="text-sunbiotan-400 hover:text-sunbiotan-300 underline underline-offset-2 transition-colors">
-                      {t('s2Item4Link')}
+                      {t('s2Item5Link')}
                     </Link>
                   </p>
                 </div>
@@ -144,7 +144,7 @@ export default async function PrivacidadePage() {
                 {t('s3Title')}
               </h2>
               <ul className="space-y-3">
-                {[t('s3Item1'), t('s3Item2'), t('s3Item5'), t('s3Item6'), t('s3Item3'), t('s3Item4')].map((item, i) => (
+                {[t('s3Item1'), t('s3Item2'), t('s3Item3'), t('s3Item4'), t('s3Item5'), t('s3Item6')].map((item, i) => (
                   <li key={i} className="flex items-start gap-3 text-sm text-sunbiotan-400/65 font-light leading-relaxed">
                     <span className="text-sunbiotan-600/60 flex-shrink-0 mt-0.5">—</span>
                     <span>{item}</span>
@@ -159,7 +159,7 @@ export default async function PrivacidadePage() {
                 {t('s4Title')}
               </h2>
               <ul className="space-y-3">
-                {[t('s4Item1'), t('s4Item2'), t('s4Item4'), t('s4Item3')].map((item, i) => (
+                {[t('s4Item1'), t('s4Item2'), t('s4Item3'), t('s4Item4')].map((item, i) => (
                   <li key={i} className="flex items-start gap-3 text-sm text-sunbiotan-400/65 font-light leading-relaxed">
                     <span className="text-sunbiotan-600/60 flex-shrink-0 mt-0.5">—</span>
                     <span>{item}</span>
@@ -188,13 +188,16 @@ export default async function PrivacidadePage() {
               </p>
             </section>
 
-            {/* Section 6 — Transferências */}
+            {/* Section 6 — Destinatários e transferências */}
             <section>
               <h2 className="font-display font-light text-xl text-sunbiotan-200/80 mb-4">
                 {t('s6Title')}
               </h2>
-              <p className="text-sm text-sunbiotan-400/65 font-light leading-relaxed">
+              <p className="text-sm text-sunbiotan-400/65 font-light leading-relaxed mb-4">
                 {t('s6Text')}
+              </p>
+              <p className="text-sm text-sunbiotan-400/65 font-light leading-relaxed">
+                {t('s6Text2')}
               </p>
             </section>
 
