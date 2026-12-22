@@ -112,7 +112,13 @@ Cuerpo JSON con tres campos:
       "facebook": null,
       "active": true,
       "featured": false,
-      "schedule": null,
+      "schedule": {
+        "monday": ["09:30-18:30"],
+        "tuesday": ["09:30-18:30"],
+        "wednesday": ["09:30-18:30"],
+        "thursday": ["09:30-18:30"],
+        "friday": ["09:30-18:30"]
+      },
       "description": "Texto de ejemplo.",
       "created_at": "2026-01-01T09:00:00+00:00",
       "updated_at": "2026-01-01T09:00:00+00:00"
@@ -133,23 +139,39 @@ Los valores llegan **tal como están guardados**, sin transformar. La respuesta 
 | `address` | string | Sí | Dirección. |
 | `city` | string | Sí | Ciudad. |
 | `state` | string | Sí | Distrito, provincia o región. |
-| `postal_code` | string | Sí | Código postal. |
+| `postal_code` | string | Sí | Código postal, como texto (no como número). |
 | `country` | string | Sí | País. |
-| `lat` | number | Sí | Latitud en grados decimales, por ejemplo `38.7223`. |
-| `lng` | number | Sí | Longitud en grados decimales, por ejemplo `-9.1393`. |
+| `lat` | number | Sí | Latitud en grados decimales, con cantidad variable de decimales; por ejemplo `38.7223`. |
+| `lng` | number | Sí | Longitud en grados decimales, con cantidad variable de decimales; por ejemplo `-9.1393`. |
 | `phone` | string | Sí | Teléfono, en el formato en que se cargó. |
-| `whatsapp` | string | Sí | Número de WhatsApp. |
-| `whatsapp_same_as_phone` | boolean | Sí | `true` si el WhatsApp es el mismo número que el teléfono (`phone`). |
+| `whatsapp` | string | Sí | Número de WhatsApp. Puede ser `null` aunque `phone` tenga valor: en ese caso, mirá `whatsapp_same_as_phone`. |
+| `whatsapp_same_as_phone` | boolean | Sí | `true` si el WhatsApp es el mismo número que el teléfono (`phone`), es decir, si el teléfono sirve también para WhatsApp. |
 | `instagram` | string | Sí | Usuario de Instagram, sin `@`. |
 | `email` | string | Sí | Email de contacto del centro. |
 | `website` | string | Sí | Sitio web. |
 | `facebook` | string | Sí | Página de Facebook. |
 | `active` | boolean | Sí | `false` = centro oculto en el mapa público de sunbiotan.pt. `true` = visible. |
 | `featured` | boolean | Sí | `true` = centro destacado. |
-| `schedule` | JSON | Sí | Horario, tal como está guardado. **Su estructura no es fija**: tratalo como opcional y validalo antes de usarlo. |
+| `schedule` | objeto JSON | Sí | Horario semanal (ver [Formato de `schedule`](#formato-de-schedule)). `null` cuando el centro no tiene horario cargado. |
 | `description` | string | Sí | Descripción libre. |
 | `created_at` | string (ISO 8601, UTC) | Sí | Fecha de alta. |
 | `updated_at` | string (ISO 8601, UTC) | Sí | Fecha de última modificación. **No es fiable**: solo se actualiza cuando el centro se edita a mano en el panel. No la uses para detectar cambios. |
+
+### Formato de `schedule`
+
+Es un objeto JSON cuyas claves son los días de la semana en inglés y en minúscula: `monday`, `tuesday`, `wednesday`, `thursday`, `friday`, `saturday`, `sunday`. Cada valor es una lista de tramos horarios con el formato `"HH:MM-HH:MM"` (24 horas). Por ejemplo:
+
+```json
+{ "monday": ["09:30-18:30"], "tuesday": ["09:30-14:00", "16:00-20:00"] }
+```
+
+- Puede ser `null` cuando el centro no tiene horario cargado.
+- No hay garantía de que estén todos los días, ni de cómo se representa un día cerrado: puede faltar la clave o venir una lista vacía.
+- Tratá un día ausente o con lista vacía como "sin horario / cerrado", sin que tu sistema falle.
+
+## Calidad de los datos
+
+Los datos se entregan tal como están guardados en la base del sitio. Algunos campos pueden venir vacíos (`null`) o sin verificar, por ejemplo `slug`, los horarios o el código postal. Se corrigen desde el panel de administración de Sunbiotan. Validá lo que recibas y no asumas que todo campo opcional está completo.
 
 ## Mantener los datos al día
 
